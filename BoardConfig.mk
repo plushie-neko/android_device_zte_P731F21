@@ -34,13 +34,8 @@ TARGET_KERNEL_ARCH := arm
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_CLANG_VERSION := r383902b
-KERNEL_LD := LD=ld.lld
-KERNEL_MAKE_FLAGS += \
-    AR=llvm-ar \
-    NM=llvm-nm \
-    OBJCOPY=llvm-objcopy \
-    OBJDUMP=llvm-objdump \
-    STRIP=llvm-strip
+KERNEL_CLANG_TRIPLE := CLANG_TRIPLE=arm-linux-gnueabi-
+KERNEL_LD := LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
 
 # Boot Image Header v2 & Prebuilt 0xd7b7ab1e DTB Table (exact stock boot_a offsets)
 BOARD_BOOT_HEADER_VERSION := 2
