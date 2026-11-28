@@ -131,3 +131,6 @@ persist.vendor.eng.reset=1
 ro.vendor.keybox.id.value=ZTE_P731F21
 ro.storage.flash_type=2
 service.wait_for_bootanim=1
+
+# Temporary bring-up early ADB (removed in Task 8)
+persist.sys.usb.config=adb

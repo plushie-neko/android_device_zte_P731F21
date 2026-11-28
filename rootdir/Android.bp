@@ -133,7 +133,7 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "P731F21_android.hardware.media.omx@1.0-service.rc",
-    filename: "android.hardware.media.omx@1.0-service.rc",
+    filename: "unisoc.media.omx@1.0-service.rc",
     src: "etc/init/android.hardware.media.omx@1.0-service.rc",
     sub_dir: "init",
     vendor: true,

@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Register device Soong namespace so rootdir/Android.bp modules are installed
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)
+
 # Virtual A/B & Dynamic Partitions (matches stock super VIRTUAL_AB=0x1, group_unisoc=2591031296 B)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -31,8 +35,9 @@ AB_OTA_PARTITIONS += \
     system_ext \
     vendor
 
-# A/B Update Engine & Boot Control
+# A/B Update Engine & Boot Control (recovery passthrough HAL for fastbootd/recovery)
 PRODUCT_PACKAGES += \
+    android.hardware.boot@1.1-impl.recovery \
     update_engine \
     update_engine_sideload \
     update_verifier \

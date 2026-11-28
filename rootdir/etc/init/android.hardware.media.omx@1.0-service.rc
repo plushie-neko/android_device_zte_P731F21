@@ -1,4 +1,5 @@
 service vendor.media.omx /vendor/bin/hw/android.hardware.media.omx@1.0-service
+    override
     class main
     user mediacodec
     group system camera drmrpc mediadrm
