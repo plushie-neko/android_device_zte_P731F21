@@ -1,8 +1,8 @@
 allow hal_bluetooth_default hci_attach_dev:chr_file rw_file_perms;
 allow hal_bluetooth_default vendor_bluetooth_data_file:dir create_dir_perms;
 allow hal_bluetooth_default vendor_bluetooth_data_file:file create_file_perms;
-allow hal_bluetooth_default { mnt_vendor_file prod_file }:dir r_dir_perms;
-allow hal_bluetooth_default { mnt_vendor_file prod_file }:file r_file_perms;
+allow hal_bluetooth_default { mnt_vendor_file prod_file cali_save_file }:dir r_dir_perms;
+allow hal_bluetooth_default { mnt_vendor_file prod_file cali_save_file }:file r_file_perms;
 get_prop(hal_bluetooth_default, vendor_bt_prop)
 get_prop(hal_bluetooth_default, vendor_wcn_prop)
 get_prop(hal_bluetooth_default, vendor_sys_prop)

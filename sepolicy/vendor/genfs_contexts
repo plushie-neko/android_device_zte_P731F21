@@ -27,7 +27,9 @@ genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
 
 # Hardware wakeup sources (for system_suspend)
 genfscon sysfs /devices/platform/batt_cap_learn/power_supply/bcl/wakeup12 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/batt_cap_learn/power_supply/bcl/wakeup13 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/batt_cap_learn/wakeup/wakeup14 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charge_arbitrate_service/power_supply/cas/wakeup12 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charge_arbitrate_service/power_supply/cas/wakeup13 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger-manager/power_supply/ac/wakeup9 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger-manager/power_supply/battery/wakeup10 u:object_r:sysfs_wakeup:s0

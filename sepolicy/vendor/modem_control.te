@@ -7,6 +7,7 @@ allow modem_control block_device:dir r_dir_perms;
 allow modem_control block_device:lnk_file r_file_perms;
 allow modem_control modem_block_device:blk_file rw_file_perms;
 allow modem_control miscdata_block_device:blk_file r_file_perms;
+allow modem_control tee_device:chr_file rw_file_perms;
 allow modem_control spipe_device:chr_file rw_file_perms;
 allow modem_control sprd_modem_device:chr_file rw_file_perms;
 allow modem_control proc_cptl:dir r_dir_perms;

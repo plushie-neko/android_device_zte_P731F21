@@ -2,8 +2,11 @@ type thermald, domain;
 type thermald_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(thermald)
 
+hwbinder_use(thermald)
+hal_client_domain(thermald, hal_thermal)
 get_prop(thermald, hwservicemanager_prop)
 allow thermald self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow thermald sysfs_sprd_display:dir r_dir_perms;
 allow thermald sysfs_thermal:dir r_dir_perms;
 allow thermald sysfs_thermal:file rw_file_perms;
 allow thermald sysfs_batteryinfo:dir r_dir_perms;

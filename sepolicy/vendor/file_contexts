@@ -64,6 +64,7 @@
 /dev/slog_gnss                                                                  u:object_r:gnss_device:s0
 /dev/data0_gnss                                                                 u:object_r:gnss_device:s0
 /dev/gnss_pmnotify_ctl                                                          u:object_r:gnss_device:s0
+/dev/gnss_dbg                                                                   u:object_r:gnss_device:s0
 /dev/block/zram0                                                                u:object_r:swap_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/prodnv               u:object_r:prod_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/ztepersist           u:object_r:persist_block_device:s0

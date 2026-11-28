@@ -1,0 +1,4 @@
+allow hal_wifi_supplicant_default vendor_wifi_data_file:dir create_dir_perms;
+allow hal_wifi_supplicant_default vendor_wifi_data_file:file create_file_perms;
+allow hal_wifi_supplicant_default { mnt_vendor_file prod_file cali_save_file }:dir r_dir_perms;
+allow hal_wifi_supplicant_default { mnt_vendor_file prod_file cali_save_file }:file r_file_perms;
