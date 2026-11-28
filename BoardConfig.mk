@@ -142,6 +142,7 @@ DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/vintf/manifest/vendor.sprd.hardware.boot@1.1.xml \
     $(DEVICE_PATH)/vintf/manifest/vendor.sprd.hardware.gnss@2.1-service.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/vintf/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/vintf/device_framework_matrix.xml
 
 # SELinux (Android 11 / 30.0 vendor policy)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

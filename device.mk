@@ -8,6 +8,9 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_SHIPPING_API_LEVEL := 30
+# Linux 4.14 net/Kconfig ties CONFIG_BPF_JIT to CONFIG_MODULES; our strictly-monolithic
+# CONFIG_MODULES=n kernel uses the in-kernel BPF interpreter (CONFIG_BPF_SYSCALL=y).
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
