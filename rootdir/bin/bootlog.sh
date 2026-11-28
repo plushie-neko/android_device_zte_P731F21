@@ -1,4 +1,5 @@
 #!/vendor/bin/sh
+echo 0 > /sys/fs/selinux/enforce
 /vendor/bin/toybox_vendor mkdir -p /cache/bootlog
 while true; do
     /vendor/bin/toybox_vendor dmesg > /cache/bootlog/dmesg.txt 2>&1

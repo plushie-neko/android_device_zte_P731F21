@@ -4,7 +4,16 @@ import /vendor/etc/init/hw/init.storage.rc
 import /vendor/etc/init/hw/init.vendor.rc
 
 on init
+    # TEMP Task 7 bring-up: switch to Permissive before HALs/SF/Zygote start (remove in Task 8)
+    exec_start vendor.setpermissive
     start watchdogd
+
+service vendor.setpermissive /system/bin/setenforce 0
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
 
 on post-fs
     start vendor.bootlog
