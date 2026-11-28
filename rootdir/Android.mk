@@ -52,9 +52,17 @@ LOCAL_REQUIRED_MODULES := \
     P731F21_wcn.rc
 include $(BUILD_PHONY_PACKAGE)
 
+VBC_EQ_SYMLINK := $(TARGET_OUT_VENDOR)/firmware/vbc_eq
+$(VBC_EQ_SYMLINK):
+	@echo "Creating vbc_eq symlink: $@ -> /data/vendor/local/media/vbc_eq"
+	@mkdir -p $(dir $@)
+	@rm -rf $@
+	$(hide) ln -sf /data/vendor/local/media/vbc_eq $@
+
+ALL_DEFAULT_INSTALLED_MODULES += $(VBC_EQ_SYMLINK)
+
 include $(CLEAR_VARS)
 LOCAL_MODULE := P731F21_vbc_eq_symlink
-LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0
 LOCAL_MODULE_TAGS := optional
-LOCAL_POST_INSTALL_CMD := $(hide) mkdir -p $(TARGET_OUT_VENDOR)/firmware && ln -sf /data/vendor/local/media/vbc_eq $(TARGET_OUT_VENDOR)/firmware/vbc_eq
+LOCAL_ADDITIONAL_DEPENDENCIES := $(VBC_EQ_SYMLINK)
 include $(BUILD_PHONY_PACKAGE)

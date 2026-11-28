@@ -231,9 +231,3 @@ service zte_thermal /vendor/bin/zte_thermal_daemon
     user root
     group root system
 
-    class core
-    user root
-    group root cache system
-    disabled
-    oneshot
-

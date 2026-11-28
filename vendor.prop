@@ -79,6 +79,7 @@ persist.sys.cam.sfv.alter=true
 persist.sys.cam.slow_motion=false
 
 # Unisoc Modem / RIL (Dual-SIM 3G/2G)
+ro.vendor.product.partitionpath=/dev/block/by-name/
 ro.vendor.modem.support=1
 ro.vendor.modem.dev=/proc/cptl/
 ro.vendor.modem.tty=/dev/stty_lte
@@ -86,6 +87,10 @@ ro.vendor.modem.eth=seth_lte
 ro.vendor.modem.snd=1
 ro.vendor.radio.modemtype=l
 ro.vendor.modem.diag=/dev/sdiag_lte
+ro.vendor.modem.log=/dev/slog_lte
+ro.vendor.modem.gnss.diag=/dev/slog_gnss
+ro.vendor.modem.wcn.diag=/dev/slog_wcn0
+ro.vendor.sp.log=/dev/slog_pm
 ro.vendor.modem.loop=/dev/spipe_lte0
 ro.vendor.modem.nv=/dev/spipe_lte1
 ro.vendor.modem.assert=/dev/spipe_lte2
