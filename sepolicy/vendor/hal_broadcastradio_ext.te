@@ -1,0 +1,6 @@
+type hal_broadcastradio_ext, domain;
+hal_server_domain(hal_broadcastradio_ext, hal_broadcastradio)
+type hal_broadcastradio_ext_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_broadcastradio_ext)
+
+allow hal_broadcastradio_ext fm_device:chr_file rw_file_perms;

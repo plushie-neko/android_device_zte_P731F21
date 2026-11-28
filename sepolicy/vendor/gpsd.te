@@ -1,0 +1,10 @@
+type gpsd, domain;
+type gpsd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(gpsd)
+
+allow gpsd gnss_device:chr_file rw_file_perms;
+allow gpsd vendor_gnss_data_file:dir create_dir_perms;
+allow gpsd vendor_gnss_data_file:file create_file_perms;
+allow gpsd prod_file:dir r_dir_perms;
+allow gpsd prod_file:file r_file_perms;
+get_prop(gpsd, vendor_wcn_prop)

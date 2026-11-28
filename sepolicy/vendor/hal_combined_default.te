@@ -1,0 +1,14 @@
+type hal_combined_default, domain;
+hal_server_domain(hal_combined_default, hal_light)
+hal_server_domain(hal_combined_default, hal_vibrator)
+hal_server_domain(hal_combined_default, hal_thermal)
+type hal_combined_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_combined_default)
+
+add_hwservice(hal_combined_default, hal_extthermal_hwservice)
+allow hal_combined_default sysfs_leds:dir r_dir_perms;
+allow hal_combined_default sysfs_leds:file rw_file_perms;
+allow hal_combined_default sysfs_vibrator:dir r_dir_perms;
+allow hal_combined_default sysfs_vibrator:file rw_file_perms;
+allow hal_combined_default sysfs_thermal:dir r_dir_perms;
+allow hal_combined_default sysfs_thermal:file rw_file_perms;

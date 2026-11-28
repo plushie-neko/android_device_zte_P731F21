@@ -1,0 +1,8 @@
+type hal_wcn_default, domain;
+type hal_wcn_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_wcn_default)
+hwbinder_use(hal_wcn_default)
+add_hwservice(hal_wcn_default, hal_wcn_hwservice)
+allow hal_wcn_default sysfs_sprd_wcn:dir r_dir_perms;
+allow hal_wcn_default sysfs_sprd_wcn:file rw_file_perms;
+get_prop(hal_wcn_default, vendor_wcn_prop)

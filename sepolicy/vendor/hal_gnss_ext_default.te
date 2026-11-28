@@ -1,0 +1,10 @@
+type hal_gnss_ext_default, domain;
+hal_server_domain(hal_gnss_ext_default, hal_gnss)
+type hal_gnss_ext_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_gnss_ext_default)
+
+add_hwservice(hal_gnss_ext_default, hal_extGnss_hwservice)
+allow hal_gnss_ext_default gnss_device:chr_file rw_file_perms;
+allow hal_gnss_ext_default vendor_gnss_data_file:dir create_dir_perms;
+allow hal_gnss_ext_default vendor_gnss_data_file:file create_file_perms;
+get_prop(hal_gnss_ext_default, vendor_wcn_prop)

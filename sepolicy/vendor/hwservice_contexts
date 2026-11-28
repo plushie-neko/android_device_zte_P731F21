@@ -1,0 +1,12 @@
+# Unisoc custom HIDL hwservices
+vendor.sprd.hardware.radio::IExtRadio                                           u:object_r:hal_extRadio_hwservice:s0
+vendor.sprd.hardware.radio.lite::ILiteRadio                                     u:object_r:hal_extRadio_hwservice:s0
+vendor.sprd.hardware.radio.ims::IImsRadio                                       u:object_r:hal_extRadio_hwservice:s0
+vendor.sprd.hardware.thermal::IExtThermal                                       u:object_r:hal_extthermal_hwservice:s0
+vendor.sprd.hardware.power::IPower                                              u:object_r:hal_power_hwservice:s0
+vendor.sprd.hardware.gnss::IGnss                                                u:object_r:hal_extGnss_hwservice:s0
+vendor.sprd.hardware.network::INetworkControl                                   u:object_r:hal_network_hwservice:s0
+vendor.sprd.hardware.boot::IBootControl                                         u:object_r:hal_bootctl_hwservice:s0
+vendor.sprd.hardware.wifi.hostapd::IHostapd                                     u:object_r:hal_wifi_hostapd_hwservice:s0
+vendor.sprd.hardware.connmgr::IConnmgr                                          u:object_r:hal_connmgr_hwservice:s0
+vendor.sprd.hardware.wcn::IWcnVendorInterface                                   u:object_r:hal_wcn_hwservice:s0

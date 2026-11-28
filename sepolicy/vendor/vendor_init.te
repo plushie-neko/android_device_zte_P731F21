@@ -1,0 +1,14 @@
+set_prop(vendor_init, vendor_radio_prop)
+set_prop(vendor_init, vendor_modem_prop)
+set_prop(vendor_init, vendor_sys_prop)
+set_prop(vendor_init, vendor_bt_prop)
+set_prop(vendor_init, vendor_camera_prop)
+set_prop(vendor_init, vendor_hwui_prop)
+set_prop(vendor_init, vendor_gpu_prop)
+set_prop(vendor_init, vendor_sf_prop)
+set_prop(vendor_init, vendor_hwc_prop)
+set_prop(vendor_init, vendor_wcn_prop)
+set_prop(vendor_init, vendor_audio_prop)
+set_prop(vendor_init, vendor_power_prop)
+allow vendor_init prod_file:dir create_dir_perms;
+allow vendor_init persist_file:dir create_dir_perms;

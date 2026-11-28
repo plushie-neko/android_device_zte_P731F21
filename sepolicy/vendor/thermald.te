@@ -1,0 +1,8 @@
+type thermald, domain;
+type thermald_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(thermald)
+
+allow thermald sysfs_thermal:dir r_dir_perms;
+allow thermald sysfs_thermal:file rw_file_perms;
+allow thermald vendor_thermal_data_file:dir create_dir_perms;
+allow thermald vendor_thermal_data_file:file create_file_perms;

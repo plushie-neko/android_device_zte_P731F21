@@ -1,0 +1,5 @@
+genfscon proc /cptl u:object_r:proc_cptl:s0
+genfscon proc /mdbg u:object_r:proc_mdbg:s0
+genfscon sysfs /class/display u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /class/backlight/sprd_backlight u:object_r:sysfs_leds:s0
+genfscon sysfs /class/misc/wcn u:object_r:sysfs_sprd_wcn:s0

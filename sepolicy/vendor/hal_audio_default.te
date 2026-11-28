@@ -1,0 +1,9 @@
+allow hal_audio_default audio_device:chr_file rw_file_perms;
+allow hal_audio_default spipe_device:chr_file rw_file_perms;
+allow hal_audio_default vendor_audio_data_file:dir create_dir_perms;
+allow hal_audio_default vendor_audio_data_file:file create_file_perms;
+allow hal_audio_default vendor_data_file:dir create_dir_perms;
+allow hal_audio_default vendor_data_file:file create_file_perms;
+allow hal_audio_default prod_file:dir r_dir_perms;
+allow hal_audio_default prod_file:file r_file_perms;
+get_prop(hal_audio_default, vendor_audio_prop)
