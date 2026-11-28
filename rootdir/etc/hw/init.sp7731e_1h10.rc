@@ -9,10 +9,10 @@ on init
 on post-fs
     start vendor.bootlog
 
-service vendor.bootlog /vendor/bin/sh -c "while true; do /vendor/bin/toybox_vendor dmesg > /cache/boot_dmesg.txt 2>&1; /vendor/bin/toybox_vendor ps -A > /cache/boot_ps.txt 2>&1; /system/bin/getprop > /cache/boot_prop.txt 2>&1; /system/bin/logcat -d > /cache/boot_logcat.txt 2>&1; /vendor/bin/toybox_vendor sync; /vendor/bin/toybox_vendor sleep 2; done"
+service vendor.bootlog /vendor/bin/sh /vendor/bin/bootlog.sh
     user root
     group root log system
-    seclabel u:r:vendor_init:s0
+    seclabel u:r:su:s0
     disabled
 
 on post-fs-data

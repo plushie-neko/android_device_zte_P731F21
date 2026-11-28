@@ -82,6 +82,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.sp7731e_1h10:$(TARGET_COPY_OUT_RAMDISK)/fstab.sp7731e_1h10 \
     $(LOCAL_PATH)/rootdir/etc/fstab.sp7731e_1h10:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.sp7731e_1h10 \
     $(LOCAL_PATH)/recovery/root/init.recovery.sp7731e_1h10.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.sp7731e_1h10.rc \
+    $(LOCAL_PATH)/rootdir/bin/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/bootlog.sh \
     $(LOCAL_PATH)/rootdir/etc/ueventd.sp7731e_1h10.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 # Standard Android 11 Hardware Feature Permissions
