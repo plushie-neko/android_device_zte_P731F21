@@ -67,6 +67,15 @@
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/gps.*                u:object_r:modem_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/miscdata             u:object_r:miscdata_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/persist              u:object_r:frp_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/misc                 u:object_r:misc_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/metadata             u:object_r:metadata_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/userdata             u:object_r:userdata_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/cache                u:object_r:cache_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/super                u:object_r:super_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/boot_.*              u:object_r:boot_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/dtbo_.*              u:object_r:boot_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/socko_.*             u:object_r:socko_block_device:s0
+/dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/odmko_.*             u:object_r:socko_block_device:s0
 /dev/block/mmcblk0rpmb                                                          u:object_r:rpmb_device:s0
 
 # Vendor persistent & runtime data directories (/mnt/vendor uses AOSP mnt_vendor_file)

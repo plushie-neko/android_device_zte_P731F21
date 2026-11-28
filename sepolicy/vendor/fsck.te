@@ -1,0 +1,1 @@
+allow fsck { prod_block_device persist_block_device socko_block_device }:blk_file rw_file_perms;
