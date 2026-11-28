@@ -6,3 +6,4 @@ type prod_block_device, dev_type;
 type persist_block_device, dev_type;
 type modem_block_device, dev_type;
 type miscdata_block_device, dev_type;
+type rpmb_device, dev_type;
