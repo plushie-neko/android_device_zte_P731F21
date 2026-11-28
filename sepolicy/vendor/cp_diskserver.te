@@ -2,6 +2,8 @@ type cp_diskserver, domain;
 type cp_diskserver_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(cp_diskserver)
 
+allow cp_diskserver block_device:dir r_dir_perms;
+allow cp_diskserver block_device:lnk_file r_file_perms;
 allow cp_diskserver modem_block_device:blk_file rw_file_perms;
 allow cp_diskserver spipe_device:chr_file rw_file_perms;
 allow cp_diskserver proc_cptl:dir r_dir_perms;

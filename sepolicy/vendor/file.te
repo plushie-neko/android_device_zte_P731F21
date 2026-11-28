@@ -1,3 +1,4 @@
+typealias mnt_vendor_file alias prod_file;
 type persist_file, file_type;
 type vendor_bluetooth_data_file, file_type, data_file_type;
 type vendor_camera_data_file, file_type, data_file_type;
@@ -10,3 +11,4 @@ type proc_cptl, fs_type, proc_type;
 type proc_mdbg, fs_type, proc_type;
 type sysfs_sprd_display, fs_type, sysfs_type;
 type sysfs_sprd_wcn, fs_type, sysfs_type;
+type sysfs_sprd_sensor, fs_type, sysfs_type;

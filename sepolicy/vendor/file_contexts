@@ -83,6 +83,8 @@
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/socko_.*             u:object_r:socko_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/odmko_.*             u:object_r:socko_block_device:s0
 /dev/block/mmcblk0rpmb                                                          u:object_r:rpmb_device:s0
+/dev/mmcblk0rpmb                                                                u:object_r:rpmb_device:s0
+/dev/mc3xxx                                                                     u:object_r:sensors_device:s0
 
 # Vendor persistent & runtime data directories (/mnt/vendor uses AOSP mnt_vendor_file)
 /mnt/vendor/socko(/.*)?                                                         u:object_r:vendor_file:s0

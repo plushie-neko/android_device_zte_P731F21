@@ -3,11 +3,17 @@ type modem_control_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(modem_control)
 
 allow modem_control self:capability { net_admin sys_boot };
-allow modem_control modem_block_device:blk_file r_file_perms;
+allow modem_control block_device:dir r_dir_perms;
+allow modem_control block_device:lnk_file r_file_perms;
+allow modem_control modem_block_device:blk_file rw_file_perms;
+allow modem_control miscdata_block_device:blk_file r_file_perms;
 allow modem_control spipe_device:chr_file rw_file_perms;
 allow modem_control sprd_modem_device:chr_file rw_file_perms;
 allow modem_control proc_cptl:dir r_dir_perms;
 allow modem_control proc_cptl:file rw_file_perms;
+allow modem_control proc_cmdline:file r_file_perms;
+allow modem_control sysfs_dt_firmware_android:dir r_dir_perms;
+allow modem_control sysfs_dt_firmware_android:file r_file_perms;
 allow modem_control mnt_vendor_file:dir create_dir_perms;
 allow modem_control mnt_vendor_file:file create_file_perms;
 allow modem_control vendor_modem_data_file:dir create_dir_perms;

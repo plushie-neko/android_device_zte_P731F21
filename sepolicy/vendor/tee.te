@@ -6,3 +6,4 @@ allow tee mnt_vendor_file:dir create_dir_perms;
 allow tee mnt_vendor_file:file create_file_perms;
 allow tee block_device:dir search;
 allow tee rpmb_device:blk_file rw_file_perms;
+allow tee rpmb_device:chr_file rw_file_perms;

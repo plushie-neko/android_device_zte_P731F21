@@ -1,5 +1,12 @@
 genfscon proc /cptl u:object_r:proc_cptl:s0
+genfscon proc /pmic u:object_r:proc_cptl:s0
 genfscon proc /mdbg u:object_r:proc_mdbg:s0
+
+# Sensors & input sysfs
+genfscon sysfs /devices/virtual/input u:object_r:sysfs_sprd_sensor:s0
+genfscon sysfs /devices/virtual/sprd-tpd u:object_r:sysfs_sprd_sensor:s0
+genfscon sysfs /devices/virtual/misc/mc3xxx u:object_r:sysfs_sprd_sensor:s0
+genfscon sysfs /devices/virtual/misc/sprd_sensor u:object_r:sysfs_sprd_sensor:s0
 
 # Display, backlight & LEDs
 genfscon sysfs /class/display u:object_r:sysfs_sprd_display:s0

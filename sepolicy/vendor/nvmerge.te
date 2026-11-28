@@ -2,6 +2,8 @@ type nvmerge, domain;
 type nvmerge_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(nvmerge)
 
+allow nvmerge block_device:dir r_dir_perms;
+allow nvmerge block_device:lnk_file r_file_perms;
 allow nvmerge modem_block_device:blk_file rw_file_perms;
 allow nvmerge mnt_vendor_file:dir create_dir_perms;
 allow nvmerge mnt_vendor_file:file create_file_perms;
