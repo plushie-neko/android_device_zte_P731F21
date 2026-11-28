@@ -14,8 +14,8 @@ allow modem_control proc_cptl:file rw_file_perms;
 allow modem_control proc_cmdline:file r_file_perms;
 allow modem_control sysfs_dt_firmware_android:dir r_dir_perms;
 allow modem_control sysfs_dt_firmware_android:file r_file_perms;
-allow modem_control mnt_vendor_file:dir create_dir_perms;
-allow modem_control mnt_vendor_file:file create_file_perms;
+allow modem_control { mnt_vendor_file prod_file }:dir create_dir_perms;
+allow modem_control { mnt_vendor_file prod_file }:file create_file_perms;
 allow modem_control vendor_modem_data_file:dir create_dir_perms;
 allow modem_control vendor_modem_data_file:file create_file_perms;
 set_prop(modem_control, vendor_radio_prop)

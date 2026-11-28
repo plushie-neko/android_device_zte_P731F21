@@ -1,1 +1,1 @@
-allow init { mnt_vendor_file persist_file }:dir mounton;
+allow init { mnt_vendor_file prod_file persist_file }:dir mounton;

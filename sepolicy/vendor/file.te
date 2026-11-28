@@ -1,4 +1,4 @@
-typealias mnt_vendor_file alias prod_file;
+type prod_file, file_type;
 type persist_file, file_type;
 type vendor_bluetooth_data_file, file_type, data_file_type;
 type vendor_camera_data_file, file_type, data_file_type;

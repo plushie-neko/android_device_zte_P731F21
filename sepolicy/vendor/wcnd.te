@@ -9,7 +9,7 @@ allow wcnd proc_mdbg:dir r_dir_perms;
 allow wcnd proc_mdbg:file rw_file_perms;
 allow wcnd sysfs_sprd_wcn:dir r_dir_perms;
 allow wcnd sysfs_sprd_wcn:file rw_file_perms;
-allow wcnd mnt_vendor_file:dir r_dir_perms;
-allow wcnd mnt_vendor_file:file r_file_perms;
+allow wcnd { mnt_vendor_file prod_file }:dir r_dir_perms;
+allow wcnd { mnt_vendor_file prod_file }:file r_file_perms;
 set_prop(wcnd, vendor_wcn_prop)
 set_prop(wcnd, vendor_sys_prop)

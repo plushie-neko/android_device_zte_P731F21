@@ -5,8 +5,8 @@ allow hal_audio_default vendor_audio_data_file:file create_file_perms;
 allow hal_audio_default vendor_data_file:dir create_dir_perms;
 allow hal_audio_default vendor_data_file:file create_file_perms;
 allow hal_audio_default vendor_data_file:fifo_file create_file_perms;
-allow hal_audio_default mnt_vendor_file:dir r_dir_perms;
-allow hal_audio_default mnt_vendor_file:file r_file_perms;
+allow hal_audio_default { mnt_vendor_file prod_file }:dir r_dir_perms;
+allow hal_audio_default { mnt_vendor_file prod_file }:file r_file_perms;
 allow hal_audio_default sysfs_extcon:dir r_dir_perms;
 allow hal_audio_default sysfs_extcon:file r_file_perms;
 hal_client_domain(hal_audio_default, hal_power)

@@ -8,7 +8,7 @@ allow cp_diskserver modem_block_device:blk_file rw_file_perms;
 allow cp_diskserver spipe_device:chr_file rw_file_perms;
 allow cp_diskserver proc_cptl:dir r_dir_perms;
 allow cp_diskserver proc_cptl:file rw_file_perms;
-allow cp_diskserver mnt_vendor_file:dir create_dir_perms;
-allow cp_diskserver mnt_vendor_file:file create_file_perms;
+allow cp_diskserver { mnt_vendor_file prod_file }:dir create_dir_perms;
+allow cp_diskserver { mnt_vendor_file prod_file }:file create_file_perms;
 get_prop(cp_diskserver, vendor_radio_prop)
 get_prop(cp_diskserver, vendor_modem_prop)
