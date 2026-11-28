@@ -72,10 +72,11 @@ PRODUCT_PACKAGES += \
     P731F21_vendor_init_rc \
     P731F21_vbc_eq_symlink
 
-# Ensure first-stage mount fstab is present in both ramdisk and recovery first_stage_ramdisk
+# Ensure first-stage mount fstab and recovery USB ConfigFS init are in ramdisk/recovery
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.sp7731e_1h10:$(TARGET_COPY_OUT_RAMDISK)/fstab.sp7731e_1h10 \
     $(LOCAL_PATH)/rootdir/etc/fstab.sp7731e_1h10:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.sp7731e_1h10 \
+    $(LOCAL_PATH)/recovery/root/init.recovery.sp7731e_1h10.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.sp7731e_1h10.rc \
     $(LOCAL_PATH)/rootdir/etc/ueventd.sp7731e_1h10.rc:$(TARGET_COPY_OUT_VENDOR)/ueventd.rc
 
 # Standard Android 11 Hardware Feature Permissions
