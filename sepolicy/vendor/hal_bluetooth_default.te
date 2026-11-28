@@ -5,3 +5,4 @@ allow hal_bluetooth_default mnt_vendor_file:dir r_dir_perms;
 allow hal_bluetooth_default mnt_vendor_file:file r_file_perms;
 get_prop(hal_bluetooth_default, vendor_bt_prop)
 get_prop(hal_bluetooth_default, vendor_wcn_prop)
+get_prop(hal_bluetooth_default, vendor_sys_prop)

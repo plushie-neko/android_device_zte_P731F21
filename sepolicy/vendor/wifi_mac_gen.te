@@ -6,3 +6,5 @@ allow wifi_mac_gen mnt_vendor_file:dir create_dir_perms;
 allow wifi_mac_gen mnt_vendor_file:file create_file_perms;
 allow wifi_mac_gen vendor_data_file:dir create_dir_perms;
 allow wifi_mac_gen vendor_data_file:file create_file_perms;
+allow wifi_mac_gen vendor_wifi_data_file:dir create_dir_perms;
+allow wifi_mac_gen vendor_wifi_data_file:file create_file_perms;

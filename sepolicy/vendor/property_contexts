@@ -1,6 +1,7 @@
 # Unisoc vendor property contexts
 persist.vendor.radio.                   u:object_r:vendor_radio_prop:s0
 ro.vendor.modem.                        u:object_r:vendor_radio_prop:s0
+ro.vendor.product.partitionpath         u:object_r:vendor_radio_prop:s0
 ro.vendor.radio.                        u:object_r:vendor_radio_prop:s0
 vendor.radio.                           u:object_r:vendor_radio_prop:s0
 vendor.ril.                             u:object_r:vendor_radio_prop:s0
@@ -22,6 +23,7 @@ vendor.hwc.                             u:object_r:vendor_hwc_prop:s0
 ro.vendor.wcn.                          u:object_r:vendor_wcn_prop:s0
 ro.vendor.gnsschip                      u:object_r:vendor_wcn_prop:s0
 persist.vendor.wcnd.                    u:object_r:vendor_wcn_prop:s0
+vendor.wlan.                            u:object_r:vendor_wcn_prop:s0
 ro.vendor.audio_tunning.                u:object_r:vendor_audio_prop:s0
 ro.vendor.zte.audio.                    u:object_r:vendor_audio_prop:s0
 ro.vendor.powerhint.                    u:object_r:vendor_power_prop:s0

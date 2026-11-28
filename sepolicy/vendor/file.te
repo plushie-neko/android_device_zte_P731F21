@@ -5,6 +5,7 @@ type vendor_audio_data_file, file_type, data_file_type;
 type vendor_gnss_data_file, file_type, data_file_type;
 type vendor_thermal_data_file, file_type, data_file_type;
 type vendor_modem_data_file, file_type, data_file_type;
+type vendor_wifi_data_file, file_type, data_file_type;
 type proc_cptl, fs_type, proc_type;
 type proc_mdbg, fs_type, proc_type;
 type sysfs_sprd_display, fs_type, sysfs_type;

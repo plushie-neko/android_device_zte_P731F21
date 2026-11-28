@@ -49,8 +49,6 @@ BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtbs
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 
 BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 buildvariant=user
-# Initial bring-up permissive stage; removed in Task 8 after AVC audit
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 BOARD_MKBOOTIMG_ARGS += \
     --kernel_offset $(BOARD_KERNEL_OFFSET) \
@@ -112,7 +110,7 @@ BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 1
 
 # Display / Graphics
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
-TARGET_SCREEN_DENSITY := 240
+TARGET_SCREEN_DENSITY := 200
 
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop

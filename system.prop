@@ -3,7 +3,7 @@
 #
 
 # Display & Navigation
-ro.sf.lcd_density=240
+ro.sf.lcd_density=200
 qemu.hw.mainkeys=0
 
 # Android Go / 1 GB RAM tuning

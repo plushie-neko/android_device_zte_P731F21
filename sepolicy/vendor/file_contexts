@@ -63,6 +63,8 @@
 /dev/spipe_gnss[0-9]*                                                           u:object_r:gnss_device:s0
 /dev/slog_gnss                                                                  u:object_r:gnss_device:s0
 /dev/data0_gnss                                                                 u:object_r:gnss_device:s0
+/dev/gnss_pmnotify_ctl                                                          u:object_r:gnss_device:s0
+/dev/block/zram0                                                                u:object_r:swap_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/prodnv               u:object_r:prod_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/ztepersist           u:object_r:persist_block_device:s0
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/w_.*                 u:object_r:modem_block_device:s0
@@ -94,3 +96,4 @@
 /data/vendor/gnss(/.*)?                                                         u:object_r:vendor_gnss_data_file:s0
 /data/vendor/thermald(/.*)?                                                     u:object_r:vendor_thermal_data_file:s0
 /data/vendor/modem(/.*)?                                                        u:object_r:vendor_modem_data_file:s0
+/data/vendor/wifi(/.*)?                                                         u:object_r:vendor_wifi_data_file:s0

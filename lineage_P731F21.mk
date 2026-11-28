@@ -4,12 +4,20 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Boot animation resolution matching native 480x960 panel
+TARGET_SCREEN_WIDTH := 480
+TARGET_SCREEN_HEIGHT := 960
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults_common.mk)
 
 # Inherit some common LineageOS Go stuff.
 $(call inherit-product, vendor/lineage/config/common_mini_go_phone.mk)
+
+# Include LineageOS Recorder alongside Go mini suite
+PRODUCT_PACKAGES += \
+    Recorder
 
 # Inherit from P731F21 device
 $(call inherit-product, device/zte/P731F21/device.mk)

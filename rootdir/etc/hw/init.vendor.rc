@@ -142,6 +142,9 @@ on boot
 
 on post-fs
     restorecon_recursive /mnt/vendor/persist
+    restorecon_recursive /mnt/vendor/productinfo
+    restorecon /mnt/vendor/wifimac.txt
+    restorecon /mnt/vendor/btmac.txt
 
 # add for emode leds test
 on property:sys.led_green.brightness=1

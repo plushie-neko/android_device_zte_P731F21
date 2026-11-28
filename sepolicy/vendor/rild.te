@@ -1,3 +1,4 @@
+hal_server_domain(rild, hal_secure_element)
 add_hwservice(rild, hal_extRadio_hwservice)
 allow rild sprd_modem_device:chr_file rw_file_perms;
 allow rild spipe_device:chr_file rw_file_perms;

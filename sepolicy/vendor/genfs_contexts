@@ -1,5 +1,38 @@
 genfscon proc /cptl u:object_r:proc_cptl:s0
 genfscon proc /mdbg u:object_r:proc_mdbg:s0
+
+# Display, backlight & LEDs
 genfscon sysfs /class/display u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/20800000.dpu/display u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/21800000.dphy/display u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/21800000.dsi/display u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/21800000.dsi/21800000.dsi.0/display/panel0 u:object_r:sysfs_sprd_display:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/21800000.dsi/21800000.dsi.0/display/panel0/sprd_backlight u:object_r:sysfs_leds:s0
 genfscon sysfs /class/backlight/sprd_backlight u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-bltc/leds u:object_r:sysfs_leds:s0
+
+# WCN / Bluetooth / Extcon / Battery / Thermal
 genfscon sysfs /class/misc/wcn u:object_r:sysfs_sprd_wcn:s0
+genfscon sysfs /devices/platform/wcn_bt/rfkill u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/extcon-gpio/extcon u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+
+# Hardware wakeup sources (for system_suspend)
+genfscon sysfs /devices/platform/batt_cap_learn/power_supply/bcl/wakeup12 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/batt_cap_learn/wakeup/wakeup14 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charge_arbitrate_service/power_supply/cas/wakeup13 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply/ac/wakeup9 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply/battery/wakeup10 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply/hook/wakeup7 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply/interface/wakeup6 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/power_supply/usb/wakeup8 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger-manager/wakeup/wakeup11 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger_policy_service/power_supply/policy/wakeup15 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/charger_policy_service/wakeup/wakeup16 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/gpio-keys/wakeup/wakeup5 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-charger/power_supply/sc2720_charger/wakeup3 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-fgu/power_supply/sc27xx-fgu/wakeup2 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-rtc/rtc/rtc0/wakeup1 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-rtc/wakeup/wakeup0 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:ap-ahb/20200000.usb/musb-hdrc.0.auto/wakeup/wakeup4 u:object_r:sysfs_wakeup:s0
