@@ -100,24 +100,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
-# VINTF HAL Manifest Fragments (cleaned of removed debug/ZTE services)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.gatekeeper@1.0-service.trusty.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.gatekeeper@1.0-service.trusty.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.health@2.1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.health@2.1.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.keymaster@4.1-unisoc.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.keymaster@4.1-unisoc.service.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.power.stats@1.0-service-mock.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.power.stats@1.0-service-mock.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.wifi.hostapd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.hostapd.xml \
-    $(LOCAL_PATH)/vintf/manifest/android.hardware.wifi@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml \
-    $(LOCAL_PATH)/vintf/manifest/combinedservice.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/combinedservice.xml \
-    $(LOCAL_PATH)/vintf/manifest/manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest.xml \
-    $(LOCAL_PATH)/vintf/manifest/manifest_android.hardware.drm@1.3-service.clearkey.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.clearkey.xml \
-    $(LOCAL_PATH)/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml \
-    $(LOCAL_PATH)/vintf/manifest/manifest_dualsim.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_dualsim.xml \
-    $(LOCAL_PATH)/vintf/manifest/rebootescrow-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/rebootescrow-default.xml \
-    $(LOCAL_PATH)/vintf/manifest/vendor-power-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor-power-default.xml \
-    $(LOCAL_PATH)/vintf/manifest/vendor.sprd.hardware.boot@1.1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.sprd.hardware.boot@1.1.xml \
-    $(LOCAL_PATH)/vintf/manifest/vendor.sprd.hardware.gnss@2.1-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.sprd.hardware.gnss@2.1-service.xml
+# VINTF HAL manifest fragments are merged via DEVICE_MANIFEST_FILE in BoardConfig.mk.
 
 # Additional VNDK-30 / AOSP HIDL libraries required by stock vendor HALs
 PRODUCT_PACKAGES += \
