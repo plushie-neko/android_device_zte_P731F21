@@ -69,8 +69,7 @@
 /dev/block/platform/soc/soc:ap-ahb/20600000\.sdio/by-name/persist              u:object_r:frp_block_device:s0
 /dev/block/mmcblk0rpmb                                                          u:object_r:rpmb_device:s0
 
-# Vendor persistent & runtime data directories
-/mnt/vendor(/.*)?                                                               u:object_r:prod_file:s0
+# Vendor persistent & runtime data directories (/mnt/vendor uses AOSP mnt_vendor_file)
 /mnt/vendor/socko(/.*)?                                                         u:object_r:vendor_file:s0
 /mnt/vendor/odmko(/.*)?                                                         u:object_r:vendor_file:s0
 /mnt/vendor/persist(/.*)?                                                       u:object_r:persist_file:s0

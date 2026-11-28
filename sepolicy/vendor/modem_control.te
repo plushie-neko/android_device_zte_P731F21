@@ -8,8 +8,8 @@ allow modem_control spipe_device:chr_file rw_file_perms;
 allow modem_control sprd_modem_device:chr_file rw_file_perms;
 allow modem_control proc_cptl:dir r_dir_perms;
 allow modem_control proc_cptl:file rw_file_perms;
-allow modem_control prod_file:dir create_dir_perms;
-allow modem_control prod_file:file create_file_perms;
+allow modem_control mnt_vendor_file:dir create_dir_perms;
+allow modem_control mnt_vendor_file:file create_file_perms;
 allow modem_control vendor_modem_data_file:dir create_dir_perms;
 allow modem_control vendor_modem_data_file:file create_file_perms;
 set_prop(modem_control, vendor_radio_prop)

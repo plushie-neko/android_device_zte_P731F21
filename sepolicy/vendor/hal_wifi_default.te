@@ -2,7 +2,7 @@
 allow hal_wifi_default vendor_file:file r_file_perms;
 allow hal_wifi_default self:capability sys_module;
 allow hal_wifi_default proc_modules:file r_file_perms;
-allow hal_wifi_default prod_file:dir r_dir_perms;
-allow hal_wifi_default prod_file:file r_file_perms;
+allow hal_wifi_default mnt_vendor_file:dir r_dir_perms;
+allow hal_wifi_default mnt_vendor_file:file r_file_perms;
 get_prop(hal_wifi_default, vendor_wcn_prop)
 get_prop(hal_wifi_default, vendor_sys_prop)
