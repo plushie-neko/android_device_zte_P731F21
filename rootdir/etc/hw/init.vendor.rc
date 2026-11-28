@@ -1,0 +1,239 @@
+# Copyright (C) 2012 ZTE by RUIJIAGUI
+#
+# IMPORTANT: Do not create world writable files or directories.
+# This is a common source of Android security bugs.
+#
+
+on init
+    mkdir /mnt/vendor/persist 0771 system root
+on brd-post-fs
+    #add for after-sale-requirement
+    mkdir /mnt/vendor/persist/zstats 0755 system system
+    chown system system /sys/class/power_supply/bcl/serial_number
+    chown system system /sys/class/power_supply/bcl/authentic
+    chown system system /sys/class/power_supply/bcl/charge_now
+    chown system system /sys/class/power_supply/bcl/charge_full
+    chown system system /sys/class/power_supply/bcl/charge_full_design
+    chown system system /mnt/vendor/persist/zstats/capacity.dat
+    chown system system /mnt/vendor/persist/zstats/charging.dat
+    chown system system /mnt/vendor/persist/zstats/cycle.dat
+    chmod 0664  /mnt/vendor/persist/zstats/capacity.dat
+    chmod 0664  /mnt/vendor/persist/zstats/charging.dat
+    chmod 0664  /mnt/vendor/persist/zstats/cycle.dat
+    chown root system  /dev/kmsg
+    chmod 0664  /dev/kmsg
+
+    # Allow system processes to write lcd_suspend.
+    chown root system /sys/lcd_sys/lcd_suspend
+    chmod 0664 /sys/class/display/dispc0/cali_dpu_stop
+    chmod 0664 /sys/class/display/panel0/suspend
+    chmod 0664 /sys/class/display/dphy0/cali_dphy_suspend
+    chmod 0664 /sys/class/display/dsi/cali_dsi_suspend
+    chmod 0664 /sys/class/display/dispc0/dpms_state
+    chown root system /sys/class/display/dispc0/cali_dpu_stop
+    chown root system /sys/class/display/panel0/suspend
+    chown root system /sys/class/display/dphy0/cali_dphy_suspend
+    chown root system /sys/class/display/dsi/cali_dsi_suspend
+    chown root system /sys/class/display/dispc0/dpms_state
+
+on late-init
+    write /sys/module/zte_misc/parameters/screen_on 1
+
+#PERF override dalvik.vm.heapstartsize begin
+on late-init && property:ro.boot.ddrsize.range="[2048,3072)"
+   setprop dalvik.vm.heapstartsize 16m
+on late-init && property:ro.boot.ddrsize.range="[3072,4096)"
+   setprop dalvik.vm.heapstartsize 16m
+on late-init && property:ro.boot.ddrsize.range="[4096,5120)"
+   setprop dalvik.vm.heapstartsize 16m
+on late-init && property:ro.boot.ddrsize.range="[5120,6144)"
+   setprop dalvik.vm.heapstartsize 16m
+on late-init && property:ro.boot.ddrsize.range="[6144,)"
+#PERF override dalvik.vm.heapstartsize end
+
+on charger
+    mkdir /mnt/vendor/persist
+    wait /dev/block/by-name/ztepersist
+    mount ext4 /dev/block/by-name/ztepersist /mnt/vendor/persist noatime nosuid nodev nomblk_io_submit noauto_da_alloc
+
+    #mount cache
+    wait /dev/block/by-name/cache
+    mount ext4 /dev/block/by-name/cache /cache noatime nosuid nodev barrier=1
+
+    trigger brd-post-fs
+    class_start brd_charger
+
+    class_start zte_thermal
+
+on post-fs-data
+    # DTS_EAGLE START
+    mkdir /data/vendor/audio
+    mkdir /data/vendor/audio/dts
+    chown media audio /data/vendor/audio/dts
+    chmod 0771 /data/vendor/audio/dts
+
+    copy /data/vendor/audio/dts/dts_audio_settings /data/vendor/audio/dts/temp
+    copy /vendor/etc/dts/dts_audio_settings /data/vendor/audio/dts/dts_audio_settings
+    copy /data/vendor/audio/dts/temp data/vendor/audio/dts/dts_audio_settings
+    rm /data/vendor/audio/dts/temp
+    chown audioserver audio /data/vendor/audio/dts/dts_audio_settings
+
+    setprop ro.vendor.dts.licensepath "/vendor/etc/dts/"
+    setprop ro.vendor.dts.cfgpath "/vendor/etc/dts/"
+    # DTS_EAGLE END
+    #ZTE permission to calibrate smart pa in PV version
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/rw
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/monitor
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/re
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/f0
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/cali
+
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/rw
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/monitor
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/re
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/f0
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/cali
+
+    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/rw
+    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/monitor
+    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/re
+    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/f0
+    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/cali
+    chown system system /dev/aw_smartpa
+
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/rw
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/monitor
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/re
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/f0
+    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/cali
+
+    #ZTE permission to read calibration file in normal version
+    chmod 0777 /mnt/vendor/productinfo/smartpa_cali_data/aw_cali.bin
+
+    #AW881XX SMARTPA calibration begin
+    mkdir /mnt/vendor/productinfo/smartpa_cali_data 0777 system root
+    #AW881XX SMARTPA calibration end
+
+    chown system system /mnt/vendor/zftdoctor_config_custom.json
+    chmod 0664 /mnt/vendor/zftdoctor_config_custom.json
+on boot
+    chown system system /sys/module/zte_misc/parameters/screen_on
+
+    chmod 0664  /dev/kmsg
+
+    chown root system  /dev/kmsg
+    chmod 0444 /sys/class/sarsensor/status
+    chmod 0664 /sys/class/sarsensor/calibrate
+    chown system system /sys/class/sarsensor/status
+    chown system system /sys/class/sarsensor/calibrate
+
+    chown system system /proc/driver/lcd_aod_bl
+    chmod 0664 /proc/driver/lcd_aod_bl
+    chown system system /proc/driver/lcd_hdr
+    chmod 0664 /proc/driver/lcd_hdr
+    chown system system /proc/driver/lcd_elvdd
+    chmod 0664 /proc/driver/lcd_elvdd
+
+    trigger brd-post-fs
+
+    class_start brd_normal
+
+    class_start zte_thermal
+
+on post-fs
+    restorecon_recursive /mnt/vendor/persist
+
+# add for emode leds test
+on property:sys.led_green.brightness=1
+    write /sys/class/leds/sc27xx:green/brightness 255
+on property:sys.led_green.brightness=0
+    write /sys/class/leds/sc27xx:green/brightness 0
+
+on property:sys.led_red.brightness=1
+    write /sys/class/leds/sc27xx:red/brightness 255
+on property:sys.led_red.brightness=0
+    write /sys/class/leds/sc27xx:red/brightness 0
+
+# add for emode screenfingerprint test
+on property:sys.lcd_screen.brightness.goodixtp=1
+    write /sys/class/backlight/sprd_backlight/brightness 240
+on property:sys.lcd_screen.brightness.goodixtp=0
+    write /sys/class/backlight/sprd_backlight/brightness 0
+on property:sys.lcd_screen.brightness.goodixtp=2
+    write /sys/class/backlight/sprd_backlight/brightness 255
+on property:sys.lcd_screen.brightness.goodixtp=3
+    write /sys/class/backlight/sprd_backlight/brightness 100
+
+on property:sys.demochargingpolicy.protect=1
+    write /sys/module/zte_misc/parameters/demo_charging_policy 1
+on property:sys.demochargingpolicy.protect=0
+    write /sys/module/zte_misc/parameters/demo_charging_policy 0
+
+on property:persist.sys.keeppower.anyway=1
+    setprop persist.sys.overtemp.enable 0
+    write /sys/module/zte_misc/parameters/demo_charging_policy 1
+    write /sys/module/zte_misc/parameters/thermal_control_en 0
+on property:persist.sys.keeppower.anyway=0
+    setprop persist.sys.overtemp.enable 1
+    write /sys/module/zte_misc/parameters/demo_charging_policy 0
+    write /sys/module/zte_misc/parameters/thermal_control_en 1
+
+on property:persist.sys.demochargingpolicy.protect=1
+    write /sys/module/zte_misc/parameters/demo_charging_policy 1
+on property:persist.sys.demochargingpolicy.protect=0
+    write /sys/module/zte_misc/parameters/demo_charging_policy 0
+
+on property:persist.sys.chargingpolicy.protect=1
+    write /sys/module/zte_misc/parameters/policy_enable 1
+on property:persist.sys.chargingpolicy.protect=0
+    write /sys/module/zte_misc/parameters/policy_enable 0
+
+on property:ro.vendor.feature.pv_version=false
+    rm /mnt/vendor/zftdoctor_config_custom.json
+
+on late-init && property:ro.product.board="ums9620_2h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor performance
+    write /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor performance
+on property:sys.boot_completed=1 && property:ro.product.board="ums9620_2h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
+    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
+    write /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor schedutil
+
+
+
+on late-init && property:ro.product.board="s9863a1h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+on property:sys.boot_completed=1 && property:ro.product.board="s9863a1h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+
+on late-init && property:ro.product.board="sp7731e_1h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1300000
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 1300000
+on property:sys.boot_completed=1 && property:ro.product.board="sp7731e_1h10"
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1300000
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 768000
+
+service brd_normal /vendor/bin/battery_record_daemon normal
+    class brd_normal
+    user system
+    group system root
+
+service brd_charger /vendor/bin/battery_record_daemon charger
+    class brd_charger
+    user system
+    group system root
+
+service zte_thermal /vendor/bin/zte_thermal_daemon
+    class zte_thermal
+    user root
+    group root system
+
+    class core
+    user root
+    group root cache system
+    disabled
+    oneshot
+

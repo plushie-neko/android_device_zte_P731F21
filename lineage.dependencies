@@ -1,0 +1,12 @@
+[
+  {
+    "repository": "android_kernel_zte_P731F21",
+    "target_path": "kernel/zte/P731F21",
+    "branch": "main"
+  },
+  {
+    "repository": "proprietary_vendor_zte_P731F21",
+    "target_path": "vendor/zte/P731F21",
+    "branch": "lineage-18.1"
+  }
+]

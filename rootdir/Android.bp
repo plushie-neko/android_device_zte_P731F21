@@ -1,0 +1,443 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "fstab.sp7731e_1h10",
+    src: "etc/fstab.sp7731e_1h10",
+    vendor: true,
+    ramdisk_available: true,
+}
+
+prebuilt_etc {
+    name: "fstab.enableswap",
+    src: "etc/fstab.enableswap",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.sp7731e_1h10.rc",
+    filename: "ueventd.rc",
+    src: "etc/ueventd.sp7731e_1h10.rc",
+    vendor: true,
+    relative_install_path: "..",
+}
+
+prebuilt_etc {
+    name: "init.sp7731e_1h10.rc",
+    src: "etc/hw/init.sp7731e_1h10.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.sp7731e_1h10.usb.rc",
+    src: "etc/hw/init.sp7731e_1h10.usb.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.ram.rc",
+    src: "etc/hw/init.ram.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.storage.rc",
+    src: "etc/hw/init.storage.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.vendor.rc",
+    src: "etc/hw/init.vendor.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.audio.service.rc",
+    filename: "android.hardware.audio.service.rc",
+    src: "etc/init/android.hardware.audio.service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.bluetooth@1.1-service.unisoc.rc",
+    filename: "android.hardware.bluetooth@1.1-service.unisoc.rc",
+    src: "etc/init/android.hardware.bluetooth@1.1-service.unisoc.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.camera.provider@2.4-service.rc",
+    filename: "android.hardware.camera.provider@2.4-service.rc",
+    src: "etc/init/android.hardware.camera.provider@2.4-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.cas@1.2-service-lazy.rc",
+    filename: "android.hardware.cas@1.2-service-lazy.rc",
+    src: "etc/init/android.hardware.cas@1.2-service-lazy.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.drm@1.3-service-lazy.clearkey.rc",
+    filename: "android.hardware.drm@1.3-service-lazy.clearkey.rc",
+    src: "etc/init/android.hardware.drm@1.3-service-lazy.clearkey.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.drm@1.3-service-lazy.widevine.rc",
+    filename: "android.hardware.drm@1.3-service-lazy.widevine.rc",
+    src: "etc/init/android.hardware.drm@1.3-service-lazy.widevine.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.gatekeeper@1.0-service.trusty.rc",
+    filename: "android.hardware.gatekeeper@1.0-service.trusty.rc",
+    src: "etc/init/android.hardware.gatekeeper@1.0-service.trusty.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.graphics.allocator@2.0-service.rc",
+    filename: "android.hardware.graphics.allocator@2.0-service.rc",
+    src: "etc/init/android.hardware.graphics.allocator@2.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.graphics.composer@2.1-service.rc",
+    filename: "android.hardware.graphics.composer@2.1-service.rc",
+    src: "etc/init/android.hardware.graphics.composer@2.1-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.health@2.1-service.rc",
+    filename: "android.hardware.health@2.1-service.rc",
+    src: "etc/init/android.hardware.health@2.1-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.keymaster@4.1-unisoc.service.rc",
+    filename: "android.hardware.keymaster@4.1-unisoc.service.rc",
+    src: "etc/init/android.hardware.keymaster@4.1-unisoc.service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.media.omx@1.0-service.rc",
+    filename: "android.hardware.media.omx@1.0-service.rc",
+    src: "etc/init/android.hardware.media.omx@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.power.stats@1.0-service.rc",
+    filename: "android.hardware.power.stats@1.0-service.rc",
+    src: "etc/init/android.hardware.power.stats@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.sensors@1.0-service.rc",
+    filename: "android.hardware.sensors@1.0-service.rc",
+    src: "etc/init/android.hardware.sensors@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.wifi.supplicant-service.rc",
+    filename: "android.hardware.wifi.supplicant-service.rc",
+    src: "etc/init/android.hardware.wifi.supplicant-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_android.hardware.wifi@1.0-service-lazy.rc",
+    filename: "android.hardware.wifi@1.0-service-lazy.rc",
+    src: "etc/init/android.hardware.wifi@1.0-service-lazy.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_connmgr.rc",
+    filename: "connmgr.rc",
+    src: "etc/init/connmgr.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_cp_diskserver.rc",
+    filename: "cp_diskserver.rc",
+    src: "etc/init/cp_diskserver.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_hostapd.android.rc",
+    filename: "hostapd.android.rc",
+    src: "etc/init/hostapd.android.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_init.leddrv.rc",
+    filename: "init.leddrv.rc",
+    src: "etc/init/init.leddrv.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.md.rc",
+    filename: "init.md.rc",
+    src: "etc/init/init.md.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_init.nfc.rc",
+    filename: "init.nfc.rc",
+    src: "etc/init/init.nfc.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_init.sensor.rc",
+    filename: "init.sensor.rc",
+    src: "etc/init/init.sensor.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_modem_control.rc",
+    filename: "modem_control.rc",
+    src: "etc/init/modem_control.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_rebootescrow-default.rc",
+    filename: "rebootescrow-default.rc",
+    src: "etc/init/rebootescrow-default.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_refnotify.rc",
+    filename: "refnotify.rc",
+    src: "etc/init/refnotify.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_rpmbserver_androidr.rc",
+    filename: "rpmbserver_androidr.rc",
+    src: "etc/init/rpmbserver_androidr.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_srtd.rc",
+    filename: "srtd.rc",
+    src: "etc/init/srtd.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_storageproxyd_androidr.rc",
+    filename: "storageproxyd_androidr.rc",
+    src: "etc/init/storageproxyd_androidr.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_thermald.rc",
+    filename: "thermald.rc",
+    src: "etc/init/thermald.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_touchscreen_zte.rc",
+    filename: "touchscreen_zte.rc",
+    src: "etc/init/touchscreen_zte.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_tsupplicant.rc",
+    filename: "tsupplicant.rc",
+    src: "etc/init/tsupplicant.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_unisoc.rild.rc",
+    filename: "unisoc.rild.rc",
+    src: "etc/init/unisoc.rild.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor-power-default.rc",
+    filename: "vendor-power-default.rc",
+    src: "etc/init/vendor-power-default.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.boot@1.1-service.rc",
+    filename: "vendor.sprd.hardware.boot@1.1-service.rc",
+    src: "etc/init/vendor.sprd.hardware.boot@1.1-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
+    filename: "vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
+    src: "etc/init/vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.combined@1.0-service.rc",
+    filename: "vendor.sprd.hardware.combined@1.0-service.rc",
+    src: "etc/init/vendor.sprd.hardware.combined@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.connmgr@1.0-service.rc",
+    filename: "vendor.sprd.hardware.connmgr@1.0-service.rc",
+    src: "etc/init/vendor.sprd.hardware.connmgr@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.gnss@2.1-service.rc",
+    filename: "vendor.sprd.hardware.gnss@2.1-service.rc",
+    src: "etc/init/vendor.sprd.hardware.gnss@2.1-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.network@1.0-service.rc",
+    filename: "vendor.sprd.hardware.network@1.0-service.rc",
+    src: "etc/init/vendor.sprd.hardware.network@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_vendor.sprd.hardware.wcn@1.0-service.rc",
+    filename: "vendor.sprd.hardware.wcn@1.0-service.rc",
+    src: "etc/init/vendor.sprd.hardware.wcn@1.0-service.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "P731F21_wcn.rc",
+    filename: "wcn.rc",
+    src: "etc/init/wcn.rc",
+    sub_dir: "init",
+    vendor: true,
+}
+
+phony {
+    name: "P731F21_vendor_init_rc",
+    required: [
+        "P731F21_android.hardware.audio.service.rc",
+        "P731F21_android.hardware.bluetooth@1.1-service.unisoc.rc",
+        "P731F21_android.hardware.camera.provider@2.4-service.rc",
+        "P731F21_android.hardware.cas@1.2-service-lazy.rc",
+        "P731F21_android.hardware.drm@1.3-service-lazy.clearkey.rc",
+        "P731F21_android.hardware.drm@1.3-service-lazy.widevine.rc",
+        "P731F21_android.hardware.gatekeeper@1.0-service.trusty.rc",
+        "P731F21_android.hardware.graphics.allocator@2.0-service.rc",
+        "P731F21_android.hardware.graphics.composer@2.1-service.rc",
+        "P731F21_android.hardware.health@2.1-service.rc",
+        "P731F21_android.hardware.keymaster@4.1-unisoc.service.rc",
+        "P731F21_android.hardware.media.omx@1.0-service.rc",
+        "P731F21_android.hardware.power.stats@1.0-service.rc",
+        "P731F21_android.hardware.sensors@1.0-service.rc",
+        "P731F21_android.hardware.wifi.supplicant-service.rc",
+        "P731F21_android.hardware.wifi@1.0-service-lazy.rc",
+        "P731F21_connmgr.rc",
+        "P731F21_cp_diskserver.rc",
+        "P731F21_hostapd.android.rc",
+        "P731F21_init.leddrv.rc",
+        "P731F21_init.nfc.rc",
+        "P731F21_init.sensor.rc",
+        "P731F21_modem_control.rc",
+        "P731F21_rebootescrow-default.rc",
+        "P731F21_refnotify.rc",
+        "P731F21_rpmbserver_androidr.rc",
+        "P731F21_srtd.rc",
+        "P731F21_storageproxyd_androidr.rc",
+        "P731F21_thermald.rc",
+        "P731F21_touchscreen_zte.rc",
+        "P731F21_tsupplicant.rc",
+        "P731F21_unisoc.rild.rc",
+        "P731F21_vendor-power-default.rc",
+        "P731F21_vendor.sprd.hardware.boot@1.1-service.rc",
+        "P731F21_vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
+        "P731F21_vendor.sprd.hardware.combined@1.0-service.rc",
+        "P731F21_vendor.sprd.hardware.connmgr@1.0-service.rc",
+        "P731F21_vendor.sprd.hardware.gnss@2.1-service.rc",
+        "P731F21_vendor.sprd.hardware.network@1.0-service.rc",
+        "P731F21_vendor.sprd.hardware.wcn@1.0-service.rc",
+        "P731F21_wcn.rc",
+    ],
+}

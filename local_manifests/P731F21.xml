@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="plushie-neko" fetch="https://github.com/plushie-neko" />
+
+    <project name="android_device_zte_P731F21"
+             path="device/zte/P731F21"
+             remote="plushie-neko"
+             revision="lineage-18.1" />
+
+    <project name="proprietary_vendor_zte_P731F21"
+             path="vendor/zte/P731F21"
+             remote="plushie-neko"
+             revision="lineage-18.1" />
+
+    <project name="android_kernel_zte_P731F21"
+             path="kernel/zte/P731F21"
+             remote="plushie-neko"
+             revision="main" />
+</manifest>
