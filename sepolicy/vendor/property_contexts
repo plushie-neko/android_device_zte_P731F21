@@ -34,3 +34,5 @@ ro.vendor.feature.                      u:object_r:vendor_sys_prop:s0
 ro.vendor.keybox.                       u:object_r:vendor_sys_prop:s0
 persist.vendor.eng.                     u:object_r:vendor_sys_prop:s0
 persist.vendor.ssr.                     u:object_r:vendor_sys_prop:s0
+persist.vendor.thermal.                 u:object_r:vendor_sys_prop:s0
+vendor.thermal.                         u:object_r:vendor_sys_prop:s0

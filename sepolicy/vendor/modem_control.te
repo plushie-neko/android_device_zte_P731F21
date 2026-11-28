@@ -3,6 +3,9 @@ type modem_control_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(modem_control)
 
 allow modem_control self:capability { net_admin sys_boot };
+allow modem_control self:unix_stream_socket create_stream_socket_perms;
+allow modem_control self:unix_dgram_socket create_socket_perms;
+domain_auto_trans(modem_control, nvmerge_exec, nvmerge)
 allow modem_control block_device:dir r_dir_perms;
 allow modem_control block_device:lnk_file r_file_perms;
 allow modem_control modem_block_device:blk_file rw_file_perms;

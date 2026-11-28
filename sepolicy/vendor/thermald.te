@@ -4,12 +4,22 @@ init_daemon_domain(thermald)
 
 hwbinder_use(thermald)
 hal_client_domain(thermald, hal_thermal)
+allow thermald hal_extthermal_hwservice:hwservice_manager find;
+binder_call(thermald, hal_combined_default)
 get_prop(thermald, hwservicemanager_prop)
 allow thermald self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 allow thermald sysfs_sprd_display:dir r_dir_perms;
+allow thermald sysfs_sprd_display:lnk_file r_file_perms;
 allow thermald sysfs_thermal:dir r_dir_perms;
+allow thermald sysfs_thermal:lnk_file r_file_perms;
 allow thermald sysfs_thermal:file rw_file_perms;
 allow thermald sysfs_batteryinfo:dir r_dir_perms;
-allow thermald sysfs_batteryinfo:file r_file_perms;
+allow thermald sysfs_batteryinfo:lnk_file r_file_perms;
+allow thermald sysfs_batteryinfo:file rw_file_perms;
+allow thermald sysfs_leds:dir r_dir_perms;
+allow thermald sysfs_leds:lnk_file r_file_perms;
+allow thermald sysfs_leds:file rw_file_perms;
+allow thermald sysfs_devices_system_cpu:file rw_file_perms;
 allow thermald vendor_thermal_data_file:dir create_dir_perms;
 allow thermald vendor_thermal_data_file:file create_file_perms;
+set_prop(thermald, vendor_sys_prop)

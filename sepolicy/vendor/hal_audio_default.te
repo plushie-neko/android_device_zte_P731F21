@@ -11,6 +11,7 @@ allow hal_audio_default sysfs_extcon:dir r_dir_perms;
 allow hal_audio_default sysfs_extcon:file r_file_perms;
 hal_client_domain(hal_audio_default, hal_power)
 binder_call(hal_audio_default, rild)
+allow hal_audio_default modem_control:unix_stream_socket connectto;
 set_prop(hal_audio_default, vendor_audio_prop)
 set_prop(hal_audio_default, vendor_sys_prop)
 get_prop(hal_audio_default, vendor_modem_prop)
