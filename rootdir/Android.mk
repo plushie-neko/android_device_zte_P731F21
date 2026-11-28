@@ -13,7 +13,6 @@ LOCAL_REQUIRED_MODULES := \
     P731F21_android.hardware.audio.service.rc \
     P731F21_android.hardware.bluetooth@1.1-service.unisoc.rc \
     P731F21_android.hardware.camera.provider@2.4-service.rc \
-    P731F21_android.hardware.cas@1.2-service-lazy.rc \
     P731F21_android.hardware.drm@1.3-service-lazy.clearkey.rc \
     P731F21_android.hardware.drm@1.3-service-lazy.widevine.rc \
     P731F21_android.hardware.gatekeeper@1.0-service.trusty.rc \

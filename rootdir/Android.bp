@@ -76,14 +76,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "P731F21_android.hardware.cas@1.2-service-lazy.rc",
-    filename: "android.hardware.cas@1.2-service-lazy.rc",
-    src: "etc/init/android.hardware.cas@1.2-service-lazy.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "P731F21_android.hardware.drm@1.3-service-lazy.clearkey.rc",
     filename: "android.hardware.drm@1.3-service-lazy.clearkey.rc",
     src: "etc/init/android.hardware.drm@1.3-service-lazy.clearkey.rc",

@@ -126,7 +126,6 @@ BOARD_VNDK_VERSION := current
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/vintf/manifest.xml \
-    $(DEVICE_PATH)/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.gatekeeper@1.0-service.trusty.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.health@2.1.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.keymaster@4.1-unisoc.service.xml \
