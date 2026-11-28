@@ -588,10 +588,6 @@ vendor/lib/vendor.sprd.hardware.wcn@1.0.so
 vendor/lib/vendor.unisoc.hardware.power-V1-ndk_platform.so
 vendor/media/audio_sample.pcm
 vendor/media/engtest_sample.pcm
-vendor/odm/etc/NOTICE.xml.gz
-vendor/odm/etc/build.prop
-vendor/odm/etc/group
-vendor/odm/etc/passwd
 vendor/usr/idc/adaptive_ts.idc
 vendor/usr/idc/focaltech_ats.idc
 vendor/usr/idc/focaltech_spi_ts.idc
