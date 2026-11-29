@@ -113,6 +113,32 @@ PRODUCT_COPY_FILES += \
 
 # VINTF HAL manifest fragments are merged via DEVICE_MANIFEST_FILE in BoardConfig.mk.
 
+# Source-built AOSP HALs (Wave 1)
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@6.0-impl \
+    android.hardware.audio.effect@6.0-impl \
+    audio.primary.default \
+    audio.r_submix.default \
+    audio.usb.default \
+    audio.bluetooth.default \
+    android.hardware.bluetooth.audio@2.0-impl \
+    android.hardware.cas@1.2-service-lazy \
+    android.hardware.drm@1.3-service-lazy.clearkey \
+    android.hardware.graphics.allocator@2.0-service \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.health@2.1-service \
+    android.hardware.health@2.1-impl \
+    android.hardware.health@2.1-impl.recovery \
+    android.hardware.media.omx@1.0-service \
+    android.hardware.power.stats@1.0-service.mock \
+    android.hardware.rebootescrow-service.default \
+    android.hardware.renderscript@1.0-impl \
+    android.hardware.sensors@1.0-service \
+    android.hardware.sensors@1.0-impl
+
 # Additional VNDK-30 / AOSP HIDL libraries required by stock vendor HALs
 PRODUCT_PACKAGES += \
     android.frameworks.cameraservice.service@2.1.vendor \

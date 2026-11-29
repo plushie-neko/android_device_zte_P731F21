@@ -126,17 +126,13 @@ PRODUCT_FULL_TREBLE_OVERRIDE := true
 DEVICE_MANIFEST_FILE := \
     $(DEVICE_PATH)/vintf/manifest.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.gatekeeper@1.0-service.trusty.xml \
-    $(DEVICE_PATH)/vintf/manifest/android.hardware.health@2.1.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.keymaster@4.1-unisoc.service.xml \
-    $(DEVICE_PATH)/vintf/manifest/android.hardware.power.stats@1.0-service-mock.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.wifi.hostapd.xml \
     $(DEVICE_PATH)/vintf/manifest/android.hardware.wifi@1.0-service.xml \
     $(DEVICE_PATH)/vintf/manifest/combinedservice.xml \
     $(DEVICE_PATH)/vintf/manifest/manifest.xml \
-    $(DEVICE_PATH)/vintf/manifest/manifest_android.hardware.drm@1.3-service.clearkey.xml \
     $(DEVICE_PATH)/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml \
     $(DEVICE_PATH)/vintf/manifest/manifest_dualsim.xml \
-    $(DEVICE_PATH)/vintf/manifest/rebootescrow-default.xml \
     $(DEVICE_PATH)/vintf/manifest/vendor-power-default.xml \
     $(DEVICE_PATH)/vintf/manifest/vendor.sprd.hardware.boot@1.1.xml \
     $(DEVICE_PATH)/vintf/manifest/vendor.sprd.hardware.gnss@2.1-service.xml
