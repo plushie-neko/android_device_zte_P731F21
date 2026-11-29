@@ -176,28 +176,6 @@ on boot
     #for ipa of EngineerMode
     chmod 660 /sys/class/thermal/thermal_zone1/thm_enable
     chown system system /sys/class/thermal/thermal_zone1/thm_enable
-
-on property:persist.sys.thermal.ipa=0
-    write /sys/class/thermal/thermal_zone1/thm_enable 0
-
-on property:persist.sys.thermal.ipa=1
-    write /sys/class/thermal/thermal_zone1/thm_enable 1
-# device/sprd/mpool/module/gpu/main.rc
-# hwui cache adapter ram size
-on property:ro.vendor.ramsize=512M
-    setprop ro.vendor.hwui.texture_cache_size 36
-on property:ro.vendor.ramsize=768M
-    setprop ro.vendor.hwui.texture_cache_size 36
-on property:ro.vendor.ramsize=1024M
-    setprop ro.vendor.hwui.texture_cache_size 36
-on property:ro.vendor.ramsize=1536M
-    setprop ro.vendor.hwui.texture_cache_size 48
-on property:ro.vendor.ramsize=2048M
-    setprop ro.vendor.hwui.texture_cache_size 56
-on property:ro.vendor.ramsize=3072M
-    setprop ro.vendor.hwui.texture_cache_size 72
-on property:ro.vendor.ramsize=4096M
-    setprop ro.vendor.hwui.texture_cache_size 72
 # device/sprd/mpool/module/media/main.rc
 on post-fs-data
     mkdir /mnt/vendor/enhance 0771 system system
@@ -424,28 +402,6 @@ on post-fs-data
 	chmod 660 /data/vendor/wifi/fwpath
 	chown wifi wifi /data/vendor/wifi/fwpath
 	setprop wifi.interface wlan0
-
-service p2p_supplicant /vendor/bin/hw/wpa_supplicant \
-    -iwlan0 -Dnl80211 -c/data/vendor/wifi/wpa/wpa_supplicant.conf \
-    -m/data/vendor/wifi/wpa/p2p_supplicant.conf \
-    -puse_p2p_group_interface=1p2p_device=1 \
-    -e/data/vendor/wifi/wpa/entropy.bin -g@android:wpa_wlan0 -dd
-    #   we will start as root and wpa_supplicant will switch to user wifi
-    #   after setting up the capabilities required for WEXT
-    #   user wifi
-    #   group wifi inet keystore
-    class main
-    socket wpa_wlan0 dgram 660 wifi wifi
-    disabled
-    oneshot
-
-service vendor.wpa_supplicant /vendor/bin/hw/wpa_supplicant \
-    -Dnl80211 -iwlan0 -c/data/vendor/wifi/wpa/wpa_supplicant.conf \
-    -e/data/vendor/wifi/entropy.bin -g@android:wpa_wlan0 -dd
-    group system wifi inet keystore
-    socket wpa_wlan0 dgram 660 wifi wifi
-    disabled
-    oneshot
 # device/sprd/mpool/module/ts/main.rc
 on boot
     chmod 664 /sys/touchscreen/ts_suspend
@@ -454,19 +410,7 @@ on boot
     chown radio system /dev/nm
 # device/sprd/mpool/module/performance/main.rc
 on boot
-    chown media system /sys/kernel/hmp/boost
-    chown system system /sys/kernel/hmp/boostpulse
-    chown media system /sys/kernel/hmp/packing_boost
-    chown system system /sys/kernel/hmp/packing_boostpulse
-    chown system system /sys/kernel/hmp/boostpulse_duration
-    chmod 660 /sys/kernel/hmp/boost
-    chmod 660 /sys/kernel/hmp/boostpulse
-    chmod 660 /sys/kernel/hmp/packing_boost
-    chmod 660 /sys/kernel/hmp/packing_boostpulse
-    chmod 660 /sys/kernel/hmp/boostpulse_duratio
-
-    # for power-hint HAL
-    # Cpu hotplug boost
+    # CPU hotplug nodes for power-libperfmgr
     chown system system /sys/devices/system/cpu/cpuhotplug/boostpulse
     chown system system /sys/devices/system/cpu/cpuhotplug/boostpulse_duration
     chmod 0660 /sys/devices/system/cpu/cpuhotplug/boostpulse
@@ -474,26 +418,12 @@ on boot
     chown system system /sys/devices/system/cpu/cpuhotplug/cluster0_core_max_limit
     chown system system /sys/devices/system/cpu/cpuhotplug/cluster0_core_min_limit
     chmod 0660 /sys/devices/system/cpu/cpuhotplug/cluster0_core_max_limit
-    chmod 0660 /sys/devices/system/cpu/cpuhotplug/cluster0_core_max_limit
-
-    # For DVFS
-    chown system system /dev/cluster0_freq_min
-    chown system system /dev/cluster0_freq_max
-    chown system system /dev/cluster1_freq_min
-    chown system system /dev/cluster1_freq_max
-    chmod 0660 /dev/cluster0_freq_min
-    chmod 0660 /dev/cluster0_freq_max
-    chmod 0660 /dev/cluster1_freq_min
-    chmod 0660 /dev/cluster1_freq_max
+    chmod 0660 /sys/devices/system/cpu/cpuhotplug/cluster0_core_min_limit
 
 on early-boot
-    #add for engineermode
     chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
     chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed
     chmod 664 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
-    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
-    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_setspeed
-    chmod 664 /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
 # device/sprd/mpool/module/performance/schedule/mfeature/kernel/kernel4.14/kernel4.14.rc
 on property:debug.trace_irqsoff_bd=1
 	chown shell shell /proc/trace_irqoff/enable
@@ -542,42 +472,6 @@ on early-boot
     chown system system /dev/sprd_bm
     chown system system /dev/dmc_mpu
 
-service bugreport /system/bin/dumpstate -d -p -z -B \
-        -o /data/data/com.android.shell/files/bugreports/bugreport
-    class late_start
-    disabled
-    oneshot
-
-# device/sprd/mpool/module/engpc/main.rc
-on post-fs-data
-#modify permission for voicetrigger dev
-    chown system  audio /dev/rt5512
-    chmod 660     /dev/rt5512
-#modify for tof calibration
-    chmod 666 /mnt/vendor/vl53l0_offset_calibration.file
-    chmod 666 /mnt/vendor/vl53l0_xtak_calibration.file
-#modify for ams calibration
-    chmod 666 /mnt/vendor/productinfo/tcs3430_calibration.txt
-    mkdir /data/vendor/local/englog 0777
-
-# device/sprd/mpool/module/fs/main.rc
-on boot
-# block I/O vm.dirty parameters
-    write /proc/sys/vm/dirty_background_bytes 4194304
-    write /proc/sys/vm/dirty_bytes  52428800
-
-    chmod 644 /proc/reserve_space/black_list
-    chmod 644 /proc/reserve_space/white_list
-    chmod 644 /proc/reserve_space/black_list_comm
-    chmod 640 /proc/reserve_space/white_list_comm
-    chmod 644 /proc/reserve_space/app_guid
-    write /proc/reserve_space/black_list "1001,1002,1005,1006,1012,1013,1022,1023,1024,1025,2000,9999,"
-    write /proc/reserve_space/white_list "1061,10000,10023,10074,10075,"
-    write /proc/reserve_space/black_list_comm "slog,ylog,"
-    write /proc/reserve_space/white_list_comm "AndroidTestSuit,ifavor.launcher,.android.dialer,"
-    write /proc/reserve_space/app_guid "10000"
-# device/sprd/mpool/module/fs/march/arm/mfeature/kernel/kernel4.14/kernel4.14.rc
-on fs
 # device/sprd/mpool/module/partition/main.rc
 on fs
     mount_all /vendor/etc/fstab.${ro.hardware} --early
@@ -597,93 +491,3 @@ on boot
     #bug 713396 expand the wmem buffer for adb uplink test
     write /proc/sys/net/core/wmem_max 4194304
     write /proc/sys/net/core/wmem_default 2097152
-# device/sprd/mpool/module/log/ylog/main.rc
-on early-init
-    mkdir /dev/socket/ylog 0755 system system
-    mkdir /dev/socket/ylog_lite 0755 system system
-
-on post-fs-data
-    mkdir /data/vendor/ylog 0770 shell system
-    mkdir /data/vendor/ylog_lite 0777
-    mkdir /data/vendor/local/slogmodem 0770 shell system
-    mkdir /data/vendor/local/mlogservice 0770 shell system
-    mkdir /data/vendor/mlog 0777
-
-on property:persist.vendor.ylog_lite.enabled=1
-    start vendor.ylog_lite
-
-on property:persist.vendor.ylog_lite.enabled=0
-    stop vendor.ylog_lite
-# device/sprd/mpool/module/art/mversion/go/go.rc
-on early-init && property:ro.boot.ddrsize.range="[0,512)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 1.0
-   setprop dalvik.vm.heapstartsize 5m
-   setprop dalvik.vm.heapsize 32m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 2m
-
-on early-init && property:ro.boot.ddrsize.range="[512,1024)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 1.0
-   setprop dalvik.vm.heapstartsize 5m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 2m
-
-on early-init && property:ro.boot.ddrsize.range="[1024,2048)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m
-
-# According to the settings of the dalvik.vm.heap* properties in the go_defaults_common.prop file,
-# the dalvik.vm.heap* properties of the go version are configured as "[1024,2048)".
-on early-init && property:ro.boot.ddrsize.range="[2048,3072)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m
-
-on early-init && property:ro.boot.ddrsize.range="[3072,4096)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m
-
-on early-init && property:ro.boot.ddrsize.range="[4096,5120)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m
-
-on early-init && property:ro.boot.ddrsize.range="[5120,6144)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m
-
-on early-init && property:ro.boot.ddrsize.range="[6144,)"
-   setprop dalvik.vm.foreground-heap-growth-multiplier 2.0
-   setprop dalvik.vm.heapstartsize 8m
-   setprop dalvik.vm.heapgrowthlimit 128m
-   setprop dalvik.vm.heapsize 256m
-   setprop dalvik.vm.heaptargetutilization 0.75
-   setprop dalvik.vm.heapminfree 512k
-   setprop dalvik.vm.heapmaxfree 8m

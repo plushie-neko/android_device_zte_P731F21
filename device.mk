@@ -78,6 +78,7 @@ PRODUCT_PACKAGES += \
     init.storage.rc \
     init.vendor.rc \
     init.md.rc \
+    init.P731F21.perf.rc \
     P731F21_vendor_init_rc \
     P731F21_vbc_eq_symlink \
     P731F21_charger_animation

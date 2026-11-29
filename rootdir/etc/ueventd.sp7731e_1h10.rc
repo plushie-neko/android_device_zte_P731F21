@@ -54,7 +54,6 @@
 /dev/sttybt0            0660     bluetooth   net_bt_admin
 /dev/ttyBT0             0660     bluetooth   net_bt_admin
 
-/dev/trusty-ipc-dev0    0660     system      system
 /dev/stty_lte*          0660     radio       system
 /dev/slog_lte           0660     system      system
 /dev/slog_pm            0660     system      system
@@ -101,7 +100,6 @@
 /sys/devices/system/cpu/cpu* /cpufreq/scaling_governor 0664 system system
 /sys/devices/system/cpu/cpu* /cpufreq/scaling_setspeed 0660 system system
 
-/dev/input/event*   0660     system      input
 /dev/iio:device1    0660     system      system
 /dev/map_user       0660     system      system
 

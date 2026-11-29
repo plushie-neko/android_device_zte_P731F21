@@ -39,18 +39,6 @@ on brd-post-fs
 on late-init
     write /sys/module/zte_misc/parameters/screen_on 1
 
-#PERF override dalvik.vm.heapstartsize begin
-on late-init && property:ro.boot.ddrsize.range="[2048,3072)"
-   setprop dalvik.vm.heapstartsize 16m
-on late-init && property:ro.boot.ddrsize.range="[3072,4096)"
-   setprop dalvik.vm.heapstartsize 16m
-on late-init && property:ro.boot.ddrsize.range="[4096,5120)"
-   setprop dalvik.vm.heapstartsize 16m
-on late-init && property:ro.boot.ddrsize.range="[5120,6144)"
-   setprop dalvik.vm.heapstartsize 16m
-on late-init && property:ro.boot.ddrsize.range="[6144,)"
-#PERF override dalvik.vm.heapstartsize end
-
 on charger
     mkdir /mnt/vendor/persist
     wait /dev/block/by-name/ztepersist
@@ -63,54 +51,7 @@ on charger
     trigger brd-post-fs
 
 on post-fs-data
-    # DTS_EAGLE START
-    mkdir /data/vendor/audio
-    mkdir /data/vendor/audio/dts
-    chown media audio /data/vendor/audio/dts
-    chmod 0771 /data/vendor/audio/dts
-
-    copy /data/vendor/audio/dts/dts_audio_settings /data/vendor/audio/dts/temp
-    copy /vendor/etc/dts/dts_audio_settings /data/vendor/audio/dts/dts_audio_settings
-    copy /data/vendor/audio/dts/temp data/vendor/audio/dts/dts_audio_settings
-    rm /data/vendor/audio/dts/temp
-    chown audioserver audio /data/vendor/audio/dts/dts_audio_settings
-
-    setprop ro.vendor.dts.licensepath "/vendor/etc/dts/"
-    setprop ro.vendor.dts.cfgpath "/vendor/etc/dts/"
-    # DTS_EAGLE END
-    #ZTE permission to calibrate smart pa in PV version
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/rw
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/monitor
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/re
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/f0
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/5-0034/cali
-
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/rw
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/monitor
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/re
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/f0
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/2-0034/cali
-
-    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/rw
-    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/monitor
-    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/re
-    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/f0
-    chown system system /sys/bus/i2c/drivers/aw883xx_smartpa/2-0034/cali
-    chown system system /dev/aw_smartpa
-
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/rw
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/monitor
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/re
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/f0
-    chown system system /sys/bus/i2c/drivers/aw881xx_smartpa/6-0034/cali
-
-    #ZTE permission to read calibration file in normal version
-    chmod 0777 /mnt/vendor/productinfo/smartpa_cali_data/aw_cali.bin
-
-    #AW881XX SMARTPA calibration begin
-    mkdir /mnt/vendor/productinfo/smartpa_cali_data 0777 system root
-    #AW881XX SMARTPA calibration end
-
+    mkdir /data/vendor/audio 0770 audioserver audio
     chown system system /mnt/vendor/zftdoctor_config_custom.json
     chmod 0664 /mnt/vendor/zftdoctor_config_custom.json
 on boot
@@ -187,26 +128,13 @@ on property:persist.sys.chargingpolicy.protect=0
 on property:ro.vendor.feature.pv_version=false
     rm /mnt/vendor/zftdoctor_config_custom.json
 
-on late-init && property:ro.product.board="ums9620_2h10"
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
-    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor performance
-    write /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor performance
-on property:sys.boot_completed=1 && property:ro.product.board="ums9620_2h10"
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu4/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu7/cpufreq/scaling_governor schedutil
-
-
-
-on late-init && property:ro.product.board="s9863a1h10"
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
-on property:sys.boot_completed=1 && property:ro.product.board="s9863a1h10"
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
-
+# Keep interactive governor active during boot (so interactive/* sysfs nodes exist
+# immediately for power-libperfmgr) while pinning min_freq=1300000 for fast boot.
 on late-init && property:ro.product.board="sp7731e_1h10"
-    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor performance
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1300000
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 1300000
+
 on property:sys.boot_completed=1 && property:ro.product.board="sp7731e_1h10"
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1300000

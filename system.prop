@@ -23,8 +23,10 @@ ro.lmk.downgrade_pressure=60
 ro.lmk.low=1001
 ro.lmk.medium=700
 ro.lmk.critical=201
-ro.lmk.psi_partial_stall_ms=150
+ro.lmk.psi_partial_stall_ms=70
 ro.lmk.psi_complete_stall_ms=550
+ro.lmk.thrashing_limit=50
+ro.lmk.thrashing_limit_decay=25
 ro.lmk.swap_free_low_percentage=20
 ro.config.per_app_memcg=false
 persist.sys.zram_enabled=1
@@ -32,6 +34,13 @@ ro.zram.mark_idle_delay_mins=60
 ro.zram.first_wb_delay_mins=180
 ro.zram.periodic_wb_delay_hours=24
 sys.use_fifo_ui=1
+
+# HWUI low-RAM GPU caches for 480x960 Mali-T820 on 1 GB RAM
+ro.hwui.texture_cache_size=24
+ro.hwui.layer_cache_size=16
+ro.hwui.path_cache_size=4
+ro.hwui.r_buffer_cache_size=2
+ro.hwui.drop_shadow_cache_size=2
 
 # Dual-SIM 3G/2G Telephony
 persist.radio.multisim.config=dsds

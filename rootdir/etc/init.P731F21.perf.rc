@@ -1,0 +1,17 @@
+#
+# Performance and 1 GB RAM / zRAM VM tuning for ZTE Blade L9 (P731F21)
+# Installed in /system_ext/etc/init/ so it executes in init (not vendor_init)
+# and applies /proc/sys/vm/* and eMMC read-ahead cleanly in SELinux Enforcing.
+#
+
+on property:sys.boot_completed=1
+    # Favor LZ4 zRAM aggressively on 1 GB RAM with zero swap readahead
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/page-cluster 0
+    # Bound dirty page writeback bursts on eMMC to prevent UI jank
+    write /proc/sys/vm/dirty_background_bytes 8388608
+    write /proc/sys/vm/dirty_bytes 25165824
+    # Wake kswapd proactively before direct-reclaim stalls
+    write /proc/sys/vm/watermark_scale_factor 125
+    # Right-size eMMC sequential read-ahead for 1 GB RAM
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128

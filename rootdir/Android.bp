@@ -53,6 +53,13 @@ prebuilt_etc {
 
 
 prebuilt_etc {
+    name: "init.P731F21.perf.rc",
+    src: "etc/init.P731F21.perf.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
     name: "P731F21_android.hardware.bluetooth@1.1-service.unisoc.rc",
     filename: "android.hardware.bluetooth@1.1-service.unisoc.rc",
     src: "etc/init/android.hardware.bluetooth@1.1-service.unisoc.rc",
