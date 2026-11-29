@@ -397,7 +397,6 @@ on post-fs-data
 	mkdir /data/vendor/wifi/ 0770 wifi wifi
 	mkdir /data/vendor/wifi/wpa 0770 wifi wifi
 	mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
-	mkdir /etc/wifi 0770 wifi wifi
 	write /data/vendor/wifi/fwpath sta_mode
 	chmod 660 /data/vendor/wifi/fwpath
 	chown wifi wifi /data/vendor/wifi/fwpath
