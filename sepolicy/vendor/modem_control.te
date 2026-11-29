@@ -23,6 +23,9 @@ allow modem_control { mnt_vendor_file prod_file }:dir create_dir_perms;
 allow modem_control { mnt_vendor_file prod_file }:file create_file_perms;
 allow modem_control vendor_modem_data_file:dir create_dir_perms;
 allow modem_control vendor_modem_data_file:file create_file_perms;
+allow modem_control vendor_shell_exec:file rx_file_perms;
+allow modem_control vendor_toolbox_exec:file rx_file_perms;
+set_prop(modem_control, ctl_vendor_cp_diskserver_prop)
 set_prop(modem_control, vendor_radio_prop)
 set_prop(modem_control, vendor_modem_prop)
 set_prop(modem_control, vendor_sys_prop)

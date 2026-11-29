@@ -36,3 +36,7 @@ persist.vendor.eng.                     u:object_r:vendor_sys_prop:s0
 persist.vendor.ssr.                     u:object_r:vendor_sys_prop:s0
 persist.vendor.thermal.                 u:object_r:vendor_sys_prop:s0
 vendor.thermal.                         u:object_r:vendor_sys_prop:s0
+persist.vendor.sensor.                  u:object_r:vendor_sys_prop:s0
+ctl.start$vendor.cp_diskserver          u:object_r:ctl_vendor_cp_diskserver_prop:s0
+ctl.stop$vendor.cp_diskserver           u:object_r:ctl_vendor_cp_diskserver_prop:s0
+ctl.restart$vendor.cp_diskserver        u:object_r:ctl_vendor_cp_diskserver_prop:s0

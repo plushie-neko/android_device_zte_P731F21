@@ -61,9 +61,6 @@ on charger
     mount ext4 /dev/block/by-name/cache /cache noatime nosuid nodev barrier=1
 
     trigger brd-post-fs
-    class_start brd_charger
-
-    class_start zte_thermal
 
 on post-fs-data
     # DTS_EAGLE START
@@ -135,10 +132,6 @@ on boot
     chmod 0664 /proc/driver/lcd_elvdd
 
     trigger brd-post-fs
-
-    class_start brd_normal
-
-    class_start zte_thermal
 
 on post-fs
     restorecon_recursive /mnt/vendor/persist
@@ -218,19 +211,4 @@ on property:sys.boot_completed=1 && property:ro.product.board="sp7731e_1h10"
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor interactive
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 1300000
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 768000
-
-service brd_normal /vendor/bin/battery_record_daemon normal
-    class brd_normal
-    user system
-    group system root
-
-service brd_charger /vendor/bin/battery_record_daemon charger
-    class brd_charger
-    user system
-    group system root
-
-service zte_thermal /vendor/bin/zte_thermal_daemon
-    class zte_thermal
-    user root
-    group root system
 

@@ -76,7 +76,8 @@ PRODUCT_PACKAGES += \
     init.vendor.rc \
     init.md.rc \
     P731F21_vendor_init_rc \
-    P731F21_vbc_eq_symlink
+    P731F21_vbc_eq_symlink \
+    P731F21_charger_animation
 
 # Ensure first-stage mount fstab and recovery USB ConfigFS init are in ramdisk/recovery
 PRODUCT_COPY_FILES += \

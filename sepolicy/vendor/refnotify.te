@@ -8,4 +8,7 @@ allow refnotify spipe_device:chr_file rw_file_perms;
 allow refnotify rtc_device:chr_file rw_file_perms;
 allow refnotify sysfs_sprd_display:dir r_dir_perms;
 allow refnotify sysfs_sprd_display:file rw_file_perms;
+allow refnotify sysfs_leds:dir r_dir_perms;
+allow refnotify sysfs_leds:lnk_file r_file_perms;
+allow refnotify sysfs_leds:file r_file_perms;
 get_prop(refnotify, vendor_radio_prop)

@@ -9,6 +9,8 @@ allow hal_gnss_ext_default gnss_device:chr_file rw_file_perms;
 allow hal_gnss_ext_default sprd_modem_device:chr_file rw_file_perms;
 allow hal_gnss_ext_default gpsd:unix_stream_socket connectto;
 allow hal_gnss_ext_default sysfs_sprd_display:dir r_dir_perms;
+allow hal_gnss_ext_default sysfs_leds:dir r_dir_perms;
+allow hal_gnss_ext_default sysfs_leds:lnk_file r_file_perms;
 allow hal_gnss_ext_default sysfs_leds:file r_file_perms;
 allow hal_gnss_ext_default { mnt_vendor_file prod_file }:dir r_dir_perms;
 allow hal_gnss_ext_default { mnt_vendor_file prod_file }:file r_file_perms;

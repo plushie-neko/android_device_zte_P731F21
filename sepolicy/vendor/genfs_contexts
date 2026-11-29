@@ -4,6 +4,7 @@ genfscon proc /mdbg u:object_r:proc_mdbg:s0
 
 # Sensors & input sysfs
 genfscon sysfs /class/input u:object_r:sysfs_sprd_sensor:s0
+genfscon sysfs /touchscreen u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/input u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/sprd-tpd u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/misc/mc3xxx u:object_r:sysfs_sprd_sensor:s0
@@ -24,6 +25,9 @@ genfscon sysfs /class/misc/wcn u:object_r:sysfs_sprd_wcn:s0
 genfscon sysfs /class/power_supply u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
 genfscon sysfs /devices/platform/wcn_bt/rfkill u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/wcn_bt/dumpmem u:object_r:sysfs_bluetooth_writable:s0
+genfscon sysfs /devices/platform/scene-frequency u:object_r:sysfs_sprd_ddr:s0
+genfscon sysfs /devices/platform/soc/soc:aon/403c0000.spi/spi_master/spi2/spi2.0/sc27xx-rtc/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/extcon-gpio/extcon u:object_r:sysfs_extcon:s0
 genfscon sysfs /kernel/headset u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/charger-manager/power_supply u:object_r:sysfs_batteryinfo:s0

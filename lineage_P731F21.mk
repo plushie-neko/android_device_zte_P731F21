@@ -8,6 +8,9 @@
 TARGET_SCREEN_WIDTH := 480
 TARGET_SCREEN_HEIGHT := 960
 
+# Use device custom offline charger resources with numeric battery percentage display
+WITH_LINEAGE_CHARGER := false
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults_common.mk)

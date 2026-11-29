@@ -20,4 +20,8 @@ allow hal_combined_default sysfs_vibrator:file rw_file_perms;
 allow hal_combined_default sysfs_thermal:dir r_dir_perms;
 allow hal_combined_default sysfs_thermal:lnk_file r_file_perms;
 allow hal_combined_default sysfs_thermal:file rw_file_perms;
+allow hal_combined_default sysfs_sprd_sensor:dir r_dir_perms;
+allow hal_combined_default sysfs_sprd_sensor:file rw_file_perms;
+allow hal_combined_default sysfs_sprd_ddr:dir r_dir_perms;
+allow hal_combined_default sysfs_sprd_ddr:file rw_file_perms;
 allow hal_combined_default proc_stat:file r_file_perms;

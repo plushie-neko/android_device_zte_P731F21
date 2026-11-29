@@ -16,3 +16,4 @@ type proc_mdbg, fs_type, proc_type;
 type sysfs_sprd_display, fs_type, sysfs_type;
 type sysfs_sprd_wcn, fs_type, sysfs_type;
 type sysfs_sprd_sensor, fs_type, sysfs_type;
+type sysfs_sprd_ddr, fs_type, sysfs_type;
