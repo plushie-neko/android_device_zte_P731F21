@@ -103,7 +103,7 @@ BOARD_ROOT_EXTRA_FOLDERS := \
 # Android Verified Boot (Unisoc unlocked boot_a requires SHA256_RSA4096 + rollback_index 1)
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
-BOARD_AVB_BOOT_KEY_PATH := $(DEVICE_PATH)/avb/testkey_rsa4096.pem
+BOARD_AVB_BOOT_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
 BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_BOOT_ROLLBACK_INDEX := 1
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 1

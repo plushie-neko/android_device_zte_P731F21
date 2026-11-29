@@ -6,6 +6,8 @@
 
 LOCAL_PATH := $(call my-dir)
 
+ifeq ($(TARGET_DEVICE),P731F21)
+
 include $(CLEAR_VARS)
 LOCAL_MODULE := P731F21_vendor_init_rc
 LOCAL_MODULE_TAGS := optional
@@ -66,3 +68,5 @@ LOCAL_MODULE := P731F21_vbc_eq_symlink
 LOCAL_MODULE_TAGS := optional
 LOCAL_ADDITIONAL_DEPENDENCIES := $(VBC_EQ_SYMLINK)
 include $(BUILD_PHONY_PACKAGE)
+
+endif
