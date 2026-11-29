@@ -1,0 +1,2 @@
+allow hal_health_default battery_file:dir create_dir_perms;
+allow hal_health_default battery_file:file create_file_perms;
