@@ -252,14 +252,6 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "P731F21_vendor-power-default.rc",
-    filename: "vendor-power-default.rc",
-    src: "etc/init/vendor-power-default.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "P731F21_vendor.sprd.hardware.boot@1.1-service.rc",
     filename: "vendor.sprd.hardware.boot@1.1-service.rc",
     src: "etc/init/vendor.sprd.hardware.boot@1.1-service.rc",
@@ -271,14 +263,6 @@ prebuilt_etc {
     name: "P731F21_vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
     filename: "vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
     src: "etc/init/vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc",
-    sub_dir: "init",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "P731F21_vendor.sprd.hardware.combined@1.0-service.rc",
-    filename: "vendor.sprd.hardware.combined@1.0-service.rc",
-    src: "etc/init/vendor.sprd.hardware.combined@1.0-service.rc",
     sub_dir: "init",
     vendor: true,
 }

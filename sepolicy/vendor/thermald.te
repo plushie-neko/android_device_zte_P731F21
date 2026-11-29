@@ -4,8 +4,6 @@ init_daemon_domain(thermald)
 
 hwbinder_use(thermald)
 hal_client_domain(thermald, hal_thermal)
-allow thermald hal_extthermal_hwservice:hwservice_manager find;
-binder_call(thermald, hal_combined_default)
 get_prop(thermald, hwservicemanager_prop)
 allow thermald self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
 allow thermald sysfs_sprd_display:dir r_dir_perms;

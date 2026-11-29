@@ -59,22 +59,6 @@
         </interface>
     </hal>
     <hal format="hidl" optional="true">
-        <name>vendor.sprd.hardware.thermal</name>
-        <version>1.0</version>
-        <interface>
-            <name>IExtThermal</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="hidl" optional="true">
-        <name>vendor.sprd.hardware.thermal</name>
-        <version>2.0</version>
-        <interface>
-            <name>IExtThermal</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="hidl" optional="true">
         <name>vendor.sprd.hardware.wcn</name>
         <version>1.0</version>
         <interface>

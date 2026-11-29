@@ -16,12 +16,10 @@ vendor/bin/hw/hostapd
 vendor/bin/hw/urild
 vendor/bin/hw/vendor.sprd.hardware.boot@1.1-service
 vendor/bin/hw/vendor.sprd.hardware.broadcastradio@2.0-service-lazy
-vendor/bin/hw/vendor.sprd.hardware.combined@1.0-service
 vendor/bin/hw/vendor.sprd.hardware.connmgr@1.0-service
 vendor/bin/hw/vendor.sprd.hardware.gnss@2.1-service
 vendor/bin/hw/vendor.sprd.hardware.network@1.0-service
 vendor/bin/hw/vendor.sprd.hardware.wcn@1.0-service
-vendor/bin/hw/vendor.unisoc.hardware.power-service
 vendor/bin/hw/wpa_supplicant
 vendor/bin/json1_default.json
 vendor/bin/modem_control
@@ -89,9 +87,6 @@ vendor/etc/parameter-framework/Structure/Policy/PolicyClass.xml
 vendor/etc/parameter-framework/Structure/Policy/PolicySubsystem-CommonTypes.xml
 vendor/etc/parameter-framework/Structure/Policy/PolicySubsystem.xml
 vendor/etc/parameter-framework/Structure/Policy/ProductStrategies.xml
-vendor/etc/power_resource_file_info.xml
-vendor/etc/power_scene_config.xml
-vendor/etc/power_scene_id_define.txt
 vendor/etc/primary_audio_policy_configuration.xml
 vendor/etc/primary_audio_policy_configuration_smart_pa.xml
 vendor/etc/public.libraries.txt
@@ -151,7 +146,6 @@ vendor/lib/camera.device@3.6-external-impl-sprd.so
 vendor/lib/egl/libGLES_mali.so
 vendor/lib/hw/android.hardware.broadcastradio@1.0-impl.so
 vendor/lib/hw/android.hardware.camera.provider@2.4-impl-sprd.so
-vendor/lib/hw/android.hardware.memtrack@1.0-impl.so
 vendor/lib/hw/audio.primary.sp7731e.so
 vendor/lib/hw/bootctrl.default.so
 vendor/lib/hw/camera.sp7731e.so
@@ -162,19 +156,13 @@ vendor/lib/hw/gralloc.sp7731e.so
 vendor/lib/hw/gsp.sp7731e.so
 vendor/lib/hw/hwcomposer.sp7731e.so
 vendor/lib/hw/local_time.default.so
-vendor/lib/hw/memtrack.sp7731e.so
-vendor/lib/hw/power.default.so
 vendor/lib/hw/sensors.sp7731e.so
-vendor/lib/hw/thermal.default.so
 vendor/lib/hw/unisoc.bootctrl.so
 vendor/lib/hw/vendor.sprd.hardware.boot@1.1-impl.so
 vendor/lib/hw/vendor.sprd.hardware.connmgr@1.0-impl.so
 vendor/lib/hw/vendor.sprd.hardware.gnss@2.1-impl.so
 vendor/lib/hw/vendor.sprd.hardware.network@1.0-impl.so
-vendor/lib/hw/vendor.sprd.hardware.thermal@2.0-impl.so
 vendor/lib/hw/vendor.sprd.hardware.wcn@1.0-impl.so
-vendor/lib/hw/vibrator.default.so
-vendor/lib/hw/vibrator.sp7731e.so
 vendor/lib/libAudioCustomMmi.so
 vendor/lib/libBokeh2Frames.so
 vendor/lib/libFMHalSource.so
@@ -423,7 +411,6 @@ vendor/lib/libztesensor.so
 vendor/lib/mediacas/libclearkeycasplugin.so
 vendor/lib/mediadrm/libdrmclearkeyplugin.so
 vendor/lib/mediadrm/libwvdrmengine.so
-vendor/lib/power.sprd.so
 vendor/lib/soundfx/libaudiopreprocessing.so
 vendor/lib/soundfx/libbundlewrapper.so
 vendor/lib/soundfx/libdownmix.so
@@ -440,7 +427,6 @@ vendor/lib/vendor.sprd.hardware.network@1.0.so
 vendor/lib/vendor.sprd.hardware.radio.ims@1.0.so
 vendor/lib/vendor.sprd.hardware.radio@1.0.so
 vendor/lib/vendor.sprd.hardware.thermal@1.0.so
-vendor/lib/vendor.sprd.hardware.thermal@2.0.so
 vendor/lib/vendor.sprd.hardware.wcn@1.0.so
 vendor/lib/vendor.unisoc.hardware.power-V1-ndk_platform.so
 vendor/media/audio_sample.pcm

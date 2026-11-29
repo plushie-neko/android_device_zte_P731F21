@@ -1,0 +1,34 @@
+{
+  "Sensors": [
+    {
+      "Name": "cpu-thmzone",
+      "Type": "CPU",
+      "HotThreshold": ["NAN", 70.0, 78.0, 85.0, 92.0, 100.0, 105.0],
+      "HotHysteresis": [0.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0],
+      "VrThreshold": "NAN",
+      "Multiplier": 0.001,
+      "Monitor": false,
+      "SendPowerHint": false
+    },
+    {
+      "Name": "board-thmzone",
+      "Type": "SKIN",
+      "HotThreshold": ["NAN", 38.0, 42.0, 46.0, 50.0, 54.0, 58.0],
+      "HotHysteresis": [0.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],
+      "VrThreshold": "NAN",
+      "Multiplier": 0.001,
+      "Monitor": false,
+      "SendPowerHint": false
+    }
+  ],
+  "CoolingDevices": [
+    {
+      "Name": "thermal-cpufreq-0",
+      "Type": "CPU"
+    },
+    {
+      "Name": "battery",
+      "Type": "BATTERY"
+    }
+  ]
+}

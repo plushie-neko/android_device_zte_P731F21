@@ -35,10 +35,8 @@ LOCAL_REQUIRED_MODULES := \
     P731F21_touchscreen_zte.rc \
     P731F21_tsupplicant.rc \
     P731F21_unisoc.rild.rc \
-    P731F21_vendor-power-default.rc \
     P731F21_vendor.sprd.hardware.boot@1.1-service.rc \
     P731F21_vendor.sprd.hardware.broadcastradio@2.0-service-lazy.rc \
-    P731F21_vendor.sprd.hardware.combined@1.0-service.rc \
     P731F21_vendor.sprd.hardware.connmgr@1.0-service.rc \
     P731F21_vendor.sprd.hardware.gnss@2.1-service.rc \
     P731F21_vendor.sprd.hardware.network@1.0-service.rc \

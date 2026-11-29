@@ -1,5 +1,4 @@
 type hal_extRadio_hwservice, hwservice_manager_type;
-type hal_extthermal_hwservice, hwservice_manager_type;
 type hal_extGnss_hwservice, hwservice_manager_type;
 type hal_network_hwservice, hwservice_manager_type;
 type hal_connmgr_hwservice, hwservice_manager_type;

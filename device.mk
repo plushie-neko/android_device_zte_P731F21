@@ -4,9 +4,12 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Register device Soong namespace so rootdir/Android.bp modules are installed
+# Register Soong namespaces (device rootdir, Pixel thermal/libperfmgr, hardware/sprd OSS HALs)
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    hardware/google/interfaces \
+    hardware/google/pixel \
+    hardware/sprd
 
 # Virtual A/B & Dynamic Partitions (matches stock super VIRTUAL_AB=0x1, group_unisoc=2591031296 B)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
@@ -138,6 +141,20 @@ PRODUCT_PACKAGES += \
     android.hardware.renderscript@1.0-impl \
     android.hardware.sensors@1.0-service \
     android.hardware.sensors@1.0-impl
+
+# Source-built SPRD & Pixel OSS HALs (Wave 2: replaces combined@1.0 & Unisoc power)
+PRODUCT_PACKAGES += \
+    android.hardware.light-service.sprd \
+    android.hardware.vibrator-service.sprd \
+    android.hardware.memtrack@1.0-service \
+    android.hardware.memtrack@1.0-impl \
+    memtrack.sp7731e \
+    android.hardware.power-service.sprd-libperfmgr \
+    android.hardware.thermal@2.0-service.pixel
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
+    $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # Additional VNDK-30 / AOSP HIDL libraries required by stock vendor HALs
 PRODUCT_PACKAGES += \
