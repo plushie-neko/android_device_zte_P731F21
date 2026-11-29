@@ -16,6 +16,7 @@ genfscon sysfs /devices/virtual/input u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/sprd-tpd u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/misc/mc3xxx u:object_r:sysfs_sprd_sensor:s0
 genfscon sysfs /devices/virtual/misc/sprd_sensor u:object_r:sysfs_sprd_sensor:s0
+genfscon sysfs /devices/virtual/misc/sprd_flash u:object_r:sysfs_sprd_sensor:s0
 
 # Display, backlight & LEDs
 genfscon sysfs /class/display u:object_r:sysfs_sprd_display:s0
