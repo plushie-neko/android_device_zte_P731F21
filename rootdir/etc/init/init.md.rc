@@ -16,7 +16,9 @@ on factorytest
 on post-fs
 # device/sprd/mpool/module/gpu/mali/main.rc
 on early-init
-    setprop ro.hardware.egl "mali"
+    setprop ro.hardware.egl "mesa"
+    setprop ro.hardware.gralloc "minigbm"
+    setprop ro.hardware.hwcomposer "drm_minigbm"
 # device/sprd/mpool/module/audio/msoc/pike2/pike2.rc
 on post-fs-data
     mkdir /data/vendor/local 0751 root root
@@ -490,3 +492,13 @@ on boot
     #bug 713396 expand the wmem buffer for adb uplink test
     write /proc/sys/net/core/wmem_max 4194304
     write /proc/sys/net/core/wmem_default 2097152
+
+# Experimental drm_hwcomposer override (requires CAP_SYS_ADMIN for drmSetMaster on /dev/dri/card1)
+service vendor.hwcomposer-2-1 /vendor/bin/hw/android.hardware.graphics.composer@2.1-service
+    override
+    class core
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE SYS_ADMIN
+    interface android.hardware.graphics.composer@2.1::IComposer default
+    onrestart restart surfaceflinger

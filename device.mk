@@ -4,9 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Register Soong namespaces (device rootdir, Pixel thermal/libperfmgr, hardware/sprd OSS HALs)
+# Register Soong namespaces (device rootdir, Pixel thermal/libperfmgr, hardware/sprd OSS HALs, Mesa3D)
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    external/mesa3d \
     hardware/google/interfaces \
     hardware/google/pixel \
     hardware/sprd
@@ -139,6 +140,13 @@ PRODUCT_PACKAGES += \
     android.hardware.renderscript@1.0-impl \
     android.hardware.sensors@1.0-service \
     android.hardware.sensors@1.0-impl
+
+# Experimental Panfrost + kmsro + minigbm + drm_hwcomposer graphics stack
+PRODUCT_PACKAGES += \
+    libGLES_mesa \
+    gralloc.minigbm \
+    hwcomposer.drm_minigbm \
+    libdrm.vendor
 
 # Source-built SPRD & Pixel OSS HALs (Wave 2: replaces combined@1.0 & Unisoc power)
 PRODUCT_PACKAGES += \
