@@ -27,13 +27,13 @@ TARGET_OTA_ASSERT_DEVICE := P731F21,P731F21_1
 BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
-# Inline strictly-monolithic (=y only, CONFIG_MODULES=n) 4.14.193+ BakaSU Kernel
+# Inline Linux 5.4.302 kernel (built-in drivers + CONFIG_MODULES=y for VINTF)
 TARGET_KERNEL_SOURCE := kernel/zte/P731F21
-TARGET_KERNEL_CONFIG := zte_p731f21_bakasu_defconfig
+TARGET_KERNEL_CONFIG := zte_p731f21_5.4_defconfig
 TARGET_KERNEL_ARCH := arm
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_CLANG_COMPILE := true
-TARGET_KERNEL_CLANG_VERSION := r383902b
+TARGET_KERNEL_CLANG_VERSION := r416183b1
 KERNEL_CLANG_TRIPLE := CLANG_TRIPLE=arm-linux-gnueabi-
 KERNEL_LD := LD=ld.lld AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip
 
@@ -139,6 +139,8 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/vintf/device_framew
 
 # SELinux (Android 11 / 30.0 vendor policy)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+# Device-local platform (system_ext) policy: vendor default_prop reads + system_server tethering bpf
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext_private
 
 # Wi-Fi (stock vendor libwifi-hal + built-in sprdwl_ng kernel bridge)
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211

@@ -1,0 +1,3 @@
+# Android 12L tethering BPF map: system_server only needs to look the directory
+# up (dir search). neverallow in bpfloader.te permits search, not open/read.
+allow system_server fs_bpf_tethering:dir search;

@@ -31,7 +31,7 @@ ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.minui.pixel_format=RGBX_8888
 
 # USB ConfigFS
-sys.usb.controller=musb-hdrc.0.auto
+sys.usb.controller=musb-hdrc.1.auto
 
 # Crypto (Adiantum FBE v2 + metadata encryption)
 ro.crypto.dm_default_key.options_format.version=2

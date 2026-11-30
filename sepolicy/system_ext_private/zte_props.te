@@ -1,0 +1,6 @@
+# Device-local platform policy (Android 12L)
+# Vendor HALs (graphics allocator -> libui, etc.) probe harmless unlabeled
+# build properties that live in the platform-internal default_prop area.
+# coredomain already has this read upstream; grant it to vendor domains so the
+# probe succeeds instead of spamming avc denials every boot.
+allow { domain -coredomain -appdomain } default_prop:file r_file_perms;

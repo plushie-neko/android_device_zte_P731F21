@@ -1,7 +1,6 @@
 type sprd_modem_device, dev_type;
 type spipe_device, dev_type;
 type fm_device, dev_type;
-type gnss_device, dev_type;
 type prod_block_device, dev_type;
 type persist_block_device, dev_type;
 type modem_block_device, dev_type;

@@ -9,17 +9,11 @@ qemu.hw.mainkeys=0
 # Android Go / 1 GB RAM tuning
 ro.config.low_ram=true
 dalvik.vm.heapstartsize=8m
-dalvik.vm.heapgrowthlimit=96m
-dalvik.vm.heapsize=256m
 dalvik.vm.heaptargetutilization=0.75
 dalvik.vm.heapminfree=512k
 dalvik.vm.heapmaxfree=8m
 dalvik.vm.foreground-heap-growth-multiplier=2.0
 ro.lmk.use_minfree_levels=false
-ro.lmk.kill_heaviest_task=true
-ro.lmk.critical_upgrade=true
-ro.lmk.upgrade_pressure=30
-ro.lmk.downgrade_pressure=60
 ro.lmk.low=1001
 ro.lmk.medium=700
 ro.lmk.critical=201
@@ -41,6 +35,8 @@ ro.hwui.layer_cache_size=16
 ro.hwui.path_cache_size=4
 ro.hwui.r_buffer_cache_size=2
 ro.hwui.drop_shadow_cache_size=2
+ro.surface_flinger.supports_background_blur=0
+ro.sf.blurs_are_expensive=1
 
 # Dual-SIM 3G/2G Telephony
 persist.radio.multisim.config=dsds
