@@ -140,7 +140,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/vintf/device_framew
 # SELinux (Android 11 / 30.0 vendor policy)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # Device-local platform (system_ext) policy: vendor default_prop reads + system_server tethering bpf
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext_private
 
 # Wi-Fi (stock vendor libwifi-hal + built-in sprdwl_ng kernel bridge)
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211

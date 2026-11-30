@@ -41,12 +41,3 @@ persist.vendor.sensor.                  u:object_r:vendor_sys_prop:s0
 ctl.start$vendor.cp_diskserver          u:object_r:vendor_ctl_cp_diskserver_prop:s0
 ctl.stop$vendor.cp_diskserver           u:object_r:vendor_ctl_cp_diskserver_prop:s0
 
-# ZTE stock init property triggers (read by vendor_init) -> vendor-visible
-sys.led_red.brightness                   u:object_r:vendor_sys_prop:s0
-sys.led_green.brightness                 u:object_r:vendor_sys_prop:s0
-sys.lcd_screen.brightness.goodixtp       u:object_r:vendor_sys_prop:s0
-sys.demochargingpolicy.protect           u:object_r:vendor_sys_prop:s0
-sys.chargingpolicy.protect               u:object_r:vendor_sys_prop:s0
-persist.sys.chargingpolicy.protect       u:object_r:vendor_sys_prop:s0
-persist.sys.demochargingpolicy.protect   u:object_r:vendor_sys_prop:s0
-persist.sys.keeppower.anyway             u:object_r:vendor_sys_prop:s0
