@@ -3,4 +3,8 @@
     <!-- Software navigation bar only; no capacitive hardware keys -->
     <integer name="config_deviceHardwareKeys">64</integer>
     <integer name="config_deviceHardwareWakeKeys">64</integer>
+
+    <!-- Single-color pulsating battery + notification LED
+         LIGHTS_PULSATING_LED (8) | LIGHTS_BATTERY_LED (64) = 72 -->
+    <integer name="config_deviceLightCapabilities">72</integer>
 </resources>

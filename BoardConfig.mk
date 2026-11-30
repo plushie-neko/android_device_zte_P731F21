@@ -145,5 +145,10 @@ BOARD_WPA_SUPPLICANT_DRIVER := NL80211
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 BOARD_HOSTAPD_DRIVER := NL80211
 
+# Light HAL (single-color red indicator LED wired to sc27xx:red)
+SOONG_CONFIG_NAMESPACES += sprd_light
+SOONG_CONFIG_sprd_light += single_color_led
+SOONG_CONFIG_sprd_light_single_color_led := sc27xx:red
+
 # Include proprietary vendor BoardConfig
 -include vendor/zte/P731F21/BoardConfigVendor.mk

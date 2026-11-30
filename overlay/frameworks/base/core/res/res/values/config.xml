@@ -30,6 +30,9 @@
     <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
+    <!-- Single-color red indicator LED (sc27xx:red) -->
+    <bool name="config_intrusiveNotificationLed">true</bool>
+
     <!-- Restart SystemUI/zygote cleanly on 1 GB RAM -->
     <bool name="config_enableMultiUserUI">false</bool>
     <integer name="config_multiuserMaximumUsers">1</integer>
