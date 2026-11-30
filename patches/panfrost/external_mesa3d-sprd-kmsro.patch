@@ -1,0 +1,24 @@
+diff --git a/src/gallium/drivers/kmsro/Android.mk b/src/gallium/drivers/kmsro/Android.mk
+index 0935996..65d2c67 100644
+--- a/src/gallium/drivers/kmsro/Android.mk
++++ b/src/gallium/drivers/kmsro/Android.mk
+@@ -45,6 +45,7 @@ GALLIUM_TARGET_DRIVERS += ili9341
+ GALLIUM_TARGET_DRIVERS += imx
+ GALLIUM_TARGET_DRIVERS += imx-dcss
+ GALLIUM_TARGET_DRIVERS += ingenic-drm
++GALLIUM_TARGET_DRIVERS += sprd
+ GALLIUM_TARGET_DRIVERS += stm
+ GALLIUM_TARGET_DRIVERS += mcde
+ GALLIUM_TARGET_DRIVERS += mi0283qt
+diff --git a/src/gallium/targets/dri/target.c b/src/gallium/targets/dri/target.c
+index 6bd41c5..6dc0da8 100644
+--- a/src/gallium/targets/dri/target.c
++++ b/src/gallium/targets/dri/target.c
+@@ -110,6 +110,7 @@ DEFINE_LOADER_DRM_ENTRYPOINT(repaper)
+ DEFINE_LOADER_DRM_ENTRYPOINT(rockchip)
+ DEFINE_LOADER_DRM_ENTRYPOINT(st7586)
+ DEFINE_LOADER_DRM_ENTRYPOINT(st7735r)
++DEFINE_LOADER_DRM_ENTRYPOINT(sprd)
+ DEFINE_LOADER_DRM_ENTRYPOINT(stm)
+ DEFINE_LOADER_DRM_ENTRYPOINT(sun4i_drm)
+ #endif

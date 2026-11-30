@@ -1,0 +1,33 @@
+diff --git a/drv.c b/drv.c
+index ada02ba..23b41cb 100644
+--- a/drv.c
++++ b/drv.c
+@@ -50,6 +50,7 @@ extern const struct backend backend_meson;
+ extern const struct backend backend_nouveau;
+ extern const struct backend backend_komeda;
+ extern const struct backend backend_radeon;
++extern const struct backend backend_sprd;
+ extern const struct backend backend_synaptics;
+ extern const struct backend backend_virtgpu;
+ extern const struct backend backend_udl;
+@@ -85,7 +86,7 @@ static const struct backend *drv_get_backend(int fd)
+ 		&backend_vc4,
+ #endif
+ 		&backend_evdi,	   &backend_marvell, &backend_meson,	 &backend_nouveau,
+-		&backend_komeda,   &backend_radeon,  &backend_synaptics, &backend_virtgpu,
++		&backend_komeda,   &backend_radeon,  &backend_sprd,	 &backend_synaptics, &backend_virtgpu,
+ 		&backend_udl,	   &backend_virtgpu, &backend_vkms
+ 	};
+ 
+diff --git a/dumb_driver.c b/dumb_driver.c
+index ef7dd36..0c62fdb 100644
+--- a/dumb_driver.c
++++ b/dumb_driver.c
+@@ -64,6 +64,7 @@ INIT_DUMB_DRIVER(marvell)
+ INIT_DUMB_DRIVER(meson)
+ INIT_DUMB_DRIVER(nouveau)
+ INIT_DUMB_DRIVER(radeon)
++INIT_DUMB_DRIVER(sprd)
+ INIT_DUMB_DRIVER(synaptics)
+ INIT_DUMB_DRIVER(udl)
+ INIT_DUMB_DRIVER(vkms)
